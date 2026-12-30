@@ -93,6 +93,11 @@ export const tools: Tool[] = [
       en: [['For', 'Unity, Unreal Engine, FMOD Studio'], ['Price', 'Free, open source']],
       ru: [['Для', 'Unity, Unreal Engine, FMOD Studio'], ['Цена', 'Бесплатно, открытый код']],
     },
+    clip: { en: 'fmod-user-properties-occlusion-en', ru: 'fmod-user-properties-occlusion' },
+    clipNote: {
+      en: 'One wall, two events: the generator with 9 rays fades out step by step, the drip with 2 rays almost at once. Both numbers come from User Properties.',
+      ru: 'Одна стена, два ивента: генератор с 9 лучами глохнет постепенно, капли с 2 лучами почти сразу. Оба числа взяты из User Properties.',
+    },
     image: 'fmod-user-properties-studio-panel.png', article: 'fmod-user-properties',
     files: [
       file('fmod-user-properties-2026-12-29', 'FMOD-UserProperties-Unity.zip', 272552, { en: 'For Unity', ru: 'Для Unity' }),

@@ -96,6 +96,7 @@ a:hover { text-decoration-color: var(--a); text-decoration-thickness: 2px; }
 .deck a[aria-current] { background: var(--field); } .deck a[aria-current] span { color: var(--ink); }
 .more { margin-top: 18px; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 2.2vw, 30px); }
 .pair h3 { margin: 16px 0 4px; } .pair p { color: var(--soft); }
 
 /* Lists */

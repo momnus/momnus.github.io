@@ -22,7 +22,7 @@ const size = (bytes: number) => `${mb.format(bytes / 1e6)} ${t.tool.mb}`;
   </div>
   {(x.clip || shot) && (
     <div class="band stage">
-      {x.clip ? <Clip name={x.clip[lang]} label={x.name} note={x.clipNote?.[lang]} /> : shot && <Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" />}
+      {x.clip ? <Clip name={x.clip[lang]} label={x.name} note={x.clipNote?.[lang]} /> : shot && <Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" style={`max-width: min(100%, ${shot.width}px)`} />}
     </div>
   )}
   <section class="band split">
@@ -31,7 +31,7 @@ const size = (bytes: number) => `${mb.format(bytes / 1e6)} ${t.tool.mb}`;
       <dl>{x.version && <div><dt>{t.tool.version}</dt><dd>{x.version}</dd></div>}{x.specs[lang].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
   </section>
-  {x.clip && shot && <div class="band stage"><Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" /></div>}
+  {x.clip && shot && <div class="band stage"><Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" style={`max-width: min(100%, ${shot.width}px)`} /></div>}
   <nav class="band alt" aria-label={t.tool.other}>
     <h2>{t.tool.other}</h2>
     <ul class="rack">{tools.filter((o) => o.group === x.group && o !== x).map((o) => <li style={`--a:${o.accent}`}><a href={url(lang, `tools/${o.slug}`)}><b>{o.name}</b><span>{o.line[lang]}</span></a></li>)}</ul>

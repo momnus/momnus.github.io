@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Corner from '../../components/Corner.astro';
 import Hear from '../../components/Hear.astro';
 import Clip from '../../components/Clip.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { byGroup } from '../../data/tools';
+import { shotOf } from '../../data/shots';
 import { langPaths, url, type Lang } from '../../data/site';
 import { ui } from '../../data/ui';
 export function getStaticPaths() {
@@ -12,7 +14,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const engine = byGroup('engine').filter((x) => x.clip);
+const engine = byGroup('engine').map((x) => ({ ...x, shot: shotOf(x) }));
 ---
 <Base lang={lang} description={t.meta.home}>
   <section class="hero">
@@ -25,10 +27,10 @@ const engine = byGroup('engine').filter((x) => x.clip);
   </section>
   <section class="band">
     <div class="head"><h2>{t.engine.title}</h2><p>{t.engine.text}</p></div>
-    <div class="pair">
+    <div class="pair three">
       {engine.map((x) => (
         <article style={`--a:${x.accent}`}>
-          <Clip name={x.clip![lang]} label={x.name} />
+          {x.clip ? <Clip name={x.clip[lang]} label={x.name} /> : x.shot && <Image src={x.shot} alt="" widths={[400, 640, 840]} sizes="(max-width: 940px) 92vw, 400px" />}
           <h3><a href={url(lang, `tools/${x.slug}`)}>{x.name}</a></h3>
           <p>{x.line[lang]}</p>
         </article>
