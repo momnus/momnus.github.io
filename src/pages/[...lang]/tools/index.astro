@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import Clip from '../../../components/Clip.astro';
 import { byGroup, type Tool } from '../../../data/tools';
 import { shotOf } from '../../../data/shots';
-import { LINKS, clip, langPaths, url, type Lang } from '../../../data/site';
+import { clip, langPaths, url, type Lang } from '../../../data/site';
 import { ui } from '../../../data/ui';
 export function getStaticPaths() {
   return langPaths();
@@ -33,8 +32,4 @@ const groups: [string, string, Tool[]][] = [[t.tools.plugins, t.tools.pluginsTex
       </ul>
     </section>
   ))}
-  <section class="band split">
-    <div><h2>{t.tools.jsfx}</h2><p>{t.tools.jsfxText}</p><p><a class="btn" href={LINKS.allTools[lang]}>{t.tools.jsfxGet}</a></p></div>
-    <Clip name="boosty-jsfx-all13-showcase" label={t.tools.jsfx} />
-  </section>
 </Base>

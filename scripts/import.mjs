@@ -33,7 +33,6 @@ const ARTICLES = {
 const EXTRA_CLIPS = [
   `${SRC}/work/showcase/video/out/sc-tonal-analyzer-1.1.0-en.mp4`,
   `${SRC}/work/showcase/video/out/sc-tonal-analyzer-1.1.0.mp4`,
-  `${SRC}/work/video_demo/out/Boosty_JSFX_All13_Showcase.mp4`,
   `${WIND}/windfield-gust-en.mp4`,
   `${WIND}/windfield-gust.mp4`,
 ];
