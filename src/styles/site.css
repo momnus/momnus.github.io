@@ -86,6 +86,7 @@ a:hover { text-decoration-color: var(--a); text-decoration-thickness: 2px; }
 /* Players */
 .clip video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; object-fit: contain; }
 .clip video.loop { aspect-ratio: auto; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 28px; margin-top: 24px; } .clips .clip { margin: 0; }
 .clip figcaption { color: var(--soft); font-size: 15px; margin-top: 10px; }
 .deck { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
 .deck li a { display: grid; padding: 11px 14px; border-radius: 8px; text-decoration: none; }
@@ -119,6 +120,7 @@ nav.alt h2 { margin-bottom: 24px; }
 
 /* Tool page */
 .tool h1 { color: var(--a); margin-bottom: 16px; }
+.thanks { color: var(--soft); font-size: 16px; }
 .stage { padding-block: 0; } .split + .stage { padding-bottom: clamp(44px, 6vw, 88px); }
 .stage img { width: 100%; border-radius: 8px; }
 .does li { padding: 12px 0; border-top: 1px solid var(--line); }

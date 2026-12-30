@@ -4,6 +4,7 @@ description: "How I built WindField, a wind plugin for UE 5.5 in C++ and MetaSou
 lang: "en"
 key: "windfield-ue5-geometry-wind"
 date: "2026-12-09"
+updated: "2026-12-30"
 topic: "unreal"
 tool: "windfield"
 ---
@@ -50,7 +51,9 @@ So instead of a single upward ray I use a 5-ray sky cone, plus 8 horizontal rays
 
 <figure class="clip"><video class="loop" muted loop playsinline controls preload="metadata" aria-label="Top-down view: 8 listener rays and a wall moving from 16 m to 2 m, openness and shelter recalculated live" src="/media/windfield-anim-rays-en.mp4"></video></figure>
 
-<!-- VIDEO TODO: 20 s walkthrough in L_Wind_GameplayShowcase: open field -> behind wall -> under awning -> inside room, rays on (V) -->
+Here is the same case in the engine: one walk behind a wall, first with geometry off, then with WindField. Turn the sound on: behind the wall it gets 12 dB quieter. The debug panel shows why: the exposure **exp** drops from 1.00 to 0.31.
+
+<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/windfield-wall-en.webp" src="/media/windfield-wall-en.mp4" aria-label="Here is the same case in the engine: one walk behind a wall, first with geometry off, then with WindField. Turn the sound on: behind the wall it gets 12 dB quieter. The debug panel shows why: the exposure exp drops from 1.00 to 0.31."></video></figure>
 
 ### 2. Open window, closed glass and the room next door
 
@@ -62,11 +65,17 @@ The plugin handles this with one small data asset on the mesh (`WindObstacleUser
 
 Another common case is a room with no windows but an open door to a drafty corridor. To avoid dead silence there, a 1-bounce check kicks in: the rays pick up the muffled wind from the adjacent room through the doorway.
 
-<!-- VIDEO TODO: 15 s comparison of an open window vs closed glass, then a step into the windowless room next door -->
+The clip shows the same room with the window open and then closed. On the sound monitor you can see that mostly the low rumble gets through the glass.
+
+<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/windfield-window-en.webp" src="/media/windfield-window-en.mp4" aria-label="The clip shows the same room with the window open and then closed. On the sound monitor you can see that mostly the low rumble gets through the glass."></video></figure>
 
 ### 3. Alleys, water and underground
 
 If two walls run along the wind direction, air speeds up in the narrow gap (the Venturi effect), and the plugin automatically raises the local speed by up to `1.2x`. And if the player dives into water (a `PhysicsVolume` with the water flag) or goes underground (`Landscape` terrain overhead), the wind and the 3D gust fronts fade out on their own.
+
+Here is a walk through such an alley. At the mouth the air moves faster than in the open field (x1.18). Deeper in, the walls already give shelter (x0.83), and the sound is quieter there.
+
+<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/windfield-alley-en.webp" src="/media/windfield-alley-en.mp4" aria-label="Here is a walk through such an alley. At the mouth the air moves faster than in the open field (x1.18). Deeper in, the walls already give shelter (x0.83), and the sound is quieter there."></video></figure>
 
 ### 4. Third-person camera and a car at 120 km/h
 
@@ -83,9 +92,11 @@ WindSubsystem->PushWindDuck(FName("VehicleCabin"), 0.45f, 0.4f);
 WindListener->SetMovementAirflowScale(0.55f);
 ```
 
-For bushes, flags and signs around the level you don't need a hand-written Tick in Blueprint: put a `UWindAudioDriverComponent` on the prop, and it drives the volume itself, taking wall shelter into account. On top of that, `MPC_Wind` receives the player's current openness (`0` in a room, `1` outdoors), which is handy for killing close-up snow or dust in Niagara as soon as you step under a roof.
+The same knob at work at 120 km/h: closed car, windows down, roof open. The air speed at your head goes from 4 to 8 to 23 m/s.
 
-<!-- VIDEO TODO: 20 s car accelerating to 120 km/h with windows up and down, plus a gust wave in Niagara -->
+<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/windfield-car-en.webp" src="/media/windfield-car-en.mp4" aria-label="The same knob at work at 120 km/h: closed car, windows down, roof open. The air speed at your head goes from 4 to 8 to 23 m/s."></video></figure>
+
+For bushes, flags and signs around the level you don't need a hand-written Tick in Blueprint: put a `UWindAudioDriverComponent` on the prop, and it drives the volume itself, taking wall shelter into account. On top of that, `MPC_Wind` receives the player's current openness (`0` in a room, `1` outdoors), which is handy for killing close-up snow or dust in Niagara as soon as you step under a roof.
 
 ---
 
@@ -130,8 +141,8 @@ I also ran the plugin through 48 UE automation tests and automated audio tests (
 To keep expectations realistic, here's what the plugin doesn't do:
 
 - **It's not a CFD simulation.** There's no Navier-Stokes flow solving and no recirculation vortices behind a wall; the shadow behind an obstacle falls off linearly. In exchange, everything fits into ~0.04 ms per frame.
-- **No split-screen.** The subsystem tracks a single listener point.
-- **No built-in foliage or precipitation sounds.** The plugin feeds wind data to your materials, Niagara and components, but the actual tree and rain samples are up to your project.
+- **No split-screen.** The subsystem tracks a single listener point: with two `Wind Listener`s in a level, the first one drives the shared state and the second one logs a warning.
+- **No built-in precipitation sounds.** Since 2.4.0 the plugin ships the `MS_WindFoliage` leaf rustle and flying leaves with the `MS_WindLeavesSwirl` sound, but rain and snow are up to your project.
 - **No room reverb calculation.** There is a `GetSuggestedReverbSend()` helper, though, so you can drive a send to your reverb bus.
 - **The prebuilt binary targets UE 5.5 Win64.** For other engine versions or platforms you'll need to rebuild the plugin from the source archive.
 

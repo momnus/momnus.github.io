@@ -6,6 +6,8 @@ export const MEDIA = '/media';
 
 export const LINKS = {
   boosty: 'https://boosty.to/silentcorner',
+  /** One-time donation: cards in RUB, USD and EUR. */
+  donate: 'https://boosty.to/silentcorner/donate',
   linkedin: 'https://www.linkedin.com/in/pavel-rybakov-96104883/',
   github: 'https://github.com/momnus',
   mail: 'momnus@gmail.com',

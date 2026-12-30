@@ -4,7 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Clip from '../../../components/Clip.astro';
 import { tools, type Tool } from '../../../data/tools';
 import { shotOf } from '../../../data/shots';
-import { langPaths, url, type Lang } from '../../../data/site';
+import { LINKS, langPaths, url, type Lang } from '../../../data/site';
 import { ui } from '../../../data/ui';
 export function getStaticPaths() {
   return langPaths().flatMap(({ params, props }) => tools.map((tool) => ({ params: { ...params, slug: tool.slug }, props: { ...props, tool } })));
@@ -19,6 +19,7 @@ const size = (bytes: number) => `${mb.format(bytes / 1e6)} ${t.tool.mb}`;
   <div class="band title tool">
     <div><h1>{x.name}</h1><p class="lead">{x.lead[lang]}</p></div>
     <p class="acts">{x.files.map((f) => <a class="btn solid" href={f.href}>{f.label?.[lang] ?? t.tool.get}, {size(f.bytes)}</a>)}{x.repo && <a class="btn" href={x.repo}>GitHub</a>}{x.article && <a class="btn" href={url(lang, `articles/${x.article}`)}>{t.tool.article}</a>}</p>
+    <p class="thanks">{t.support.line} <a href={LINKS.donate}>{t.support.act}</a>.</p>
   </div>
   {(x.clip || shot) && (
     <div class="band stage">
@@ -32,6 +33,12 @@ const size = (bytes: number) => `${mb.format(bytes / 1e6)} ${t.tool.mb}`;
     </div>
   </section>
   {x.clip && shot && <div class="band stage"><Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" style={`max-width: min(100%, ${shot.width}px)`} /></div>}
+  {x.clips && (
+    <section class="band">
+      <h2>{t.tool.clips}</h2>
+      <div class="clips">{x.clips.map((c) => <Clip name={c.name[lang]} label={c.note[lang]} note={c.note[lang]} />)}</div>
+    </section>
+  )}
   <nav class="band alt" aria-label={t.tool.other}>
     <h2>{t.tool.other}</h2>
     <ul class="rack">{tools.filter((o) => o.group === x.group && o !== x).map((o) => <li style={`--a:${o.accent}`}><a href={url(lang, `tools/${o.slug}`)}><b>{o.name}</b><span>{o.line[lang]}</span></a></li>)}</ul>

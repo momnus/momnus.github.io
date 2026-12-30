@@ -20,6 +20,8 @@ export interface Tool {
   specs: Record<Lang, [string, string][]>;
   clip?: T;
   clipNote?: T;
+  /** More clips for the tool page, each with its caption. */
+  clips?: { name: T; note: T }[];
   image?: string;
   article?: string;
   files: File[];
@@ -53,6 +55,24 @@ export const tools: Tool[] = [
       ru: [['Движок', 'Unreal Engine 5.5'], ['Система', 'Windows, 64 бита'], ['Исходники', 'В комплекте'], ['Цена', 'Бесплатно']],
     },
     clip: { en: 'windfield-gust-en', ru: 'windfield-gust' }, article: 'windfield-ue5-geometry-wind',
+    clipNote: {
+      en: 'A gust. The front rolls through the bushes to the character, and the wind rises and settles. The panel shows how far away the front is and how strong it is.',
+      ru: 'Порыв. Фронт проходит через кусты к персонажу, ветер нарастает и стихает. Панель показывает расстояние до фронта и его силу.',
+    },
+    clips: [
+      { name: { en: 'windfield-wall-en', ru: 'windfield-wall' }, note: {
+        en: 'A wall. The same walk twice, first with geometry off, then with WindField. Behind the wall the sound drops by 12 dB.',
+        ru: 'Стена. Один и тот же проход, сначала с выключенной геометрией, потом с WindField. За стеной звук становится тише на 12 дБ.' } },
+      { name: { en: 'windfield-window-en', ru: 'windfield-window' }, note: {
+        en: 'A room with a window. An open window lets the wind into the room. Closed glass lets through mostly the low rumble.',
+        ru: 'Комната и окно. Через открытое окно ветер входит в комнату, а через закрытое стекло проходит в основном низкий гул.' } },
+      { name: { en: 'windfield-alley-en', ru: 'windfield-alley' }, note: {
+        en: 'An alley. At the mouth the air moves faster than in the open field (x1.18). Deeper in, the walls already give shelter (x0.83).',
+        ru: 'Переулок. У входа поток быстрее, чем в открытом поле (x1,18), а в глубине стены уже укрывают от ветра (x0,83).' } },
+      { name: { en: 'windfield-car-en', ru: 'windfield-car' }, note: {
+        en: 'A car at 120 km/h. Closed cabin, windows down, roof open: the air speed at your head goes from 4 to 8 to 23 m/s.',
+        ru: 'Машина на 120 км/ч. Закрытый салон, открытые окна, открытая крыша: скорость воздуха у головы растёт с 4 до 8 и до 23 м/с.' } },
+    ],
     files: [
       file('windfield-2.4.3', 'WindField-v2.4.3-UE5.5-Win64-Prebuilt.zip', 4465807, { en: 'Plugin for UE 5.5', ru: 'Плагин для UE 5.5' }),
       file('windfield-2.4.3', 'WindField-v2.4.3-Source.zip', 3550538, { en: 'Source code', ru: 'Исходники' }),

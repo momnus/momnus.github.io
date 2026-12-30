@@ -20,7 +20,7 @@ const en = {
   engine: { title: 'Sound inside the engine', text: 'Components and examples you can drop into a project.' },
   latest: { title: 'Articles', all: 'All articles' },
   tools: { title: 'Tools', plugins: 'Plugins', pluginsText: 'For any DAW on Windows. All free.', engine: 'Engines and middleware', engineText: 'For Unreal Engine, Unity, Wwise and FMOD.' },
-  tool: { does: 'What it does', specs: 'Details', article: 'How it works inside', other: 'Other tools', version: 'Version', get: 'Download', mb: 'MB' },
+  tool: { does: 'What it does', specs: 'Details', article: 'How it works inside', other: 'Other tools', clips: 'See it and hear it', version: 'Version', get: 'Download', mb: 'MB' },
   articles: { title: 'Articles', text: 'How the tools work, where they break and what the measurements say.', updated: 'Updated', tool: 'The tool from this article', back: 'All articles' },
   topics: { plugins: 'Plugins', unreal: 'Unreal Engine', unity: 'Unity', wwise: 'Wwise', fmod: 'FMOD', reaper: 'REAPER' },
   work: { title: 'Work', text: 'Reel and selected projects.' },
@@ -43,6 +43,7 @@ const en = {
     write: 'Email', find: 'Where to find me',
     linkedin: 'Experience and work contacts', boosty: 'New posts, comments and support, in English and Russian', github: 'WindField, the Wwise components and the FMOD examples as open source',
   },
+  support: { link: 'Donate', line: 'The tool is free. If it saved you time, you can', act: 'support the project', about: 'Any amount, by card in rubles, dollars or euros' },
   footer: 'Tools and articles about technical game audio.',
   lost: { title: 'Nothing sounds here', text: 'This page does not exist or has moved.', home: 'To the main page' },
 };
@@ -67,7 +68,7 @@ const ru: typeof en = {
   engine: { title: 'Звук внутри движка', text: 'Компоненты и примеры, которые можно сразу положить в проект.' },
   latest: { title: 'Статьи', all: 'Все статьи' },
   tools: { title: 'Инструменты', plugins: 'Плагины', pluginsText: 'Для любой DAW на Windows. Все бесплатные.', engine: 'Движки и middleware', engineText: 'Для Unreal Engine, Unity, Wwise и FMOD.' },
-  tool: { does: 'Что умеет', specs: 'Подробности', article: 'Как это устроено внутри', other: 'Другие инструменты', version: 'Версия', get: 'Скачать', mb: 'МБ' },
+  tool: { does: 'Что умеет', specs: 'Подробности', article: 'Как это устроено внутри', other: 'Другие инструменты', clips: 'Как это выглядит и звучит', version: 'Версия', get: 'Скачать', mb: 'МБ' },
   articles: { title: 'Статьи', text: 'Как устроены инструменты, где они ломаются и что показывают замеры.', updated: 'Обновлено', tool: 'Инструмент из статьи', back: 'Все статьи' },
   topics: { plugins: 'Плагины', unreal: 'Unreal Engine', unity: 'Unity', wwise: 'Wwise', fmod: 'FMOD', reaper: 'REAPER' },
   work: { title: 'Работы', text: 'Шоурил и избранные проекты.' },
@@ -90,6 +91,7 @@ const ru: typeof en = {
     write: 'Почта', find: 'Где меня найти',
     linkedin: 'Опыт и рабочие контакты', boosty: 'Новые посты, комментарии и поддержка, на русском и английском', github: 'WindField, компоненты для Wwise и примеры для FMOD с открытым кодом',
   },
+  support: { link: 'Поддержать', line: 'Инструмент бесплатный. Если он сэкономил время, можно', act: 'поддержать проект', about: 'Любая сумма, картой в рублях, долларах или евро' },
   footer: 'Инструменты и статьи про технический звук в играх.',
   lost: { title: 'Здесь тишина', text: 'Такой страницы нет, или она переехала.', home: 'На главную' },
 };

@@ -20,8 +20,8 @@ const ARTICLES = {
   'wwise-get-state-get-rtpc': ['wwise-get-state-get-rtpc-en', 'wwise-get-state-get-rtpc', '2026-12-30', null, 'wwise', 'music-state'],
   'wwise-multiposition-car-music': ['wwise-multiposition-car-music-en', 'wwise-multiposition-car-music', '2026-12-30', null, 'wwise', 'car-music'],
   'fmod-user-properties': ['fmod-user-properties-unity-ue-en', 'fmod-user-properties-unity-ue', '2026-12-29', null, 'fmod', 'fmod-user-properties'],
-  'windfield-ue5-geometry-wind': ['windfield-ue5-geometry-wind-en', 'windfield-ue5-geometry-wind', '2026-12-09', null, 'unreal', 'windfield'],
-  'windfield-ue5-under-the-hood': ['windfield-ue5-under-the-hood-en', 'windfield-ue5-under-the-hood', '2026-12-09', null, 'unreal', 'windfield'],
+  'windfield-ue5-geometry-wind': ['windfield-ue5-geometry-wind-en', 'windfield-ue5-geometry-wind', '2026-12-09', '2026-12-30', 'unreal', 'windfield'],
+  'windfield-ue5-under-the-hood': ['windfield-ue5-under-the-hood-en', 'windfield-ue5-under-the-hood', '2026-12-09', '2026-12-30', 'unreal', 'windfield'],
   'sc-lowclamp': ['low-end-punch-strip-en', 'low-end-punch-strip-ru', '2026-12-09', '2026-12-22', 'plugins', 'lowclamp'],
   'sc-voxslot': ['mix-unmask-dering-en', 'mix-unmask-dering-ru', '2026-12-09', '2026-12-22', 'plugins', 'voxslot'],
   'sc-aerostage': ['sc-aerostage-en', 'sc-aerostage-ru', '2026-12-09', '2026-12-22', 'plugins', 'aerostage'],
@@ -116,6 +116,13 @@ function convert(text) {
     const cap = caption.trim().replace(/^./, (c) => c.toUpperCase());
     return `<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/${poster}" src="/media/${name}"></video><figcaption>${esc(cap)}</figcaption></figure>`;
   });
+  // "<!-- Boosty, ролик clip.mp4 с подводкой: text -->" marks a clip that was added to the post: the text, then a player.
+  body = body.replace(/^<!-- Boosty, ролик ([\w-]+\.mp4) с подводкой: ([\s\S]*?) -->[ \t]*$/gm, (_, file, text) => {
+    clips.set(file, `${WIND}/${file}`);
+    return `${text}\n\n<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/${file.replace('.mp4', '.webp')}" src="/media/${file}" aria-label="${esc(text.replaceAll('**', ''))}"></video></figure>`;
+  });
+  // Other comments are notes to self and stay out of the pages.
+  body = body.replace(/^<!--[\s\S]*?-->[ \t]*\n+/gm, '');
   body = body.replace(/!\[([^\]]*)\]\(\.\/images\/([^)]+)\)/g, (_, alt, file) => {
     if (file.endsWith('.gif')) {
       loops.add(file);

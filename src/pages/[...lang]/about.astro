@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].about;
-const links = [[t.write, `mailto:${LINKS.mail}`, LINKS.mail], ['LinkedIn', LINKS.linkedin, t.linkedin], ['Boosty', LINKS.boosty, t.boosty], ['GitHub', LINKS.github, t.github]];
+const links = [[t.write, `mailto:${LINKS.mail}`, LINKS.mail], ['LinkedIn', LINKS.linkedin, t.linkedin], ['Boosty', LINKS.boosty, t.boosty], ['GitHub', LINKS.github, t.github], [ui[lang].support.link, LINKS.donate, ui[lang].support.about]];
 ---
 <Base lang={lang} path="about" title={t.title} description={ui[lang].meta.about}>
   <div class="band title"><h1>{t.title}</h1></div>

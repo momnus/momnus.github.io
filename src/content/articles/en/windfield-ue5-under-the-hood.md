@@ -4,6 +4,7 @@ description: "The math behind the WindField plugin for UE 5.5: von Karman spectr
 lang: "en"
 key: "windfield-ue5-under-the-hood"
 date: "2026-12-09"
+updated: "2026-12-30"
 topic: "unreal"
 tool: "windfield"
 ---
@@ -38,6 +39,10 @@ On top of this bed, large **gust fronts** roll across the map. The gaps between 
 A small lesson from practice: when I first attached a 3D sound to the passing front (`MS_Amb_GustFront`), it sounded unnatural, like an invisible train flying past and punching through your head as a single point. One field in the Attenuation settings fixed it: **Non-Spatialized Radius** (`8 -> 2 m`). From a distance you hear the gust coming from the right direction, and when the band covers the player, the sound gently spreads around the head.
 
 ---
+
+Here is such a gust in the scene: the front rolls through the bushes to the character, and the wind rises and settles. The debug panel shows how far away the front is, its width and strength, and the sound monitor shows the gust envelope in the plugin matching the one in the sound.
+
+<figure class="clip"><video controls preload="none" playsinline poster="/media/posters/windfield-gust-en.webp" src="/media/windfield-gust-en.mp4" aria-label="Here is such a gust in the scene: the front rolls through the bushes to the character, and the wind rises and settles. The debug panel shows how far away the front is, its width and strength, and the sound monitor shows the gust envelope in the plugin matching the one in the sound."></video></figure>
 
 ## 2. How eight rays work out wall shadow, height and terrain
 
@@ -123,8 +128,6 @@ Gust  = Amplitude * Along * Lat
 No hundreds of per-tree C++ updates on the CPU: foliage bends exactly when the wave passes through its world coordinates, and a fraction of a second later the same wave hits the player's ears.
 
 <figure class="clip"><video class="loop" muted loop playsinline controls preload="metadata" aria-label="MF_WindFront on the GPU: a gust band sweeps a 140 x 80 m field of grass, Along x Lat" src="/media/windfield-anim-gpu-wave-en.mp4"></video></figure>
-
-<!-- VIDEO TODO: 15 s in-engine capture: gust wave over grass and singing props in sync with the front sound -->
 
 ---
 
