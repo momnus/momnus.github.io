@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/onest';
+import '../styles/site.css';
+import { LINKS, url, type Lang } from '../data/site';
+import { ui } from '../data/ui';
+import { work } from '../data/work';
+
+interface Props { lang: Lang; path?: string; title?: string; description: string; image?: string; type?: 'website' | 'article'; accent?: string; noindex?: boolean }
+const { lang, path = '', title, description, image = '/og.jpg', type = 'website', accent, noindex } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'ru' : 'en';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const full = title ? `${title} - Silent Corner` : t.site;
+const nav = (['work', 'tools', 'articles', 'about'] as const).filter((k) => k !== 'work' || work.length);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e1013" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(url(lang, path))} />
+        <link rel="alternate" hreflang="en" href={abs(url('en', path))} />
+        <link rel="alternate" hreflang="ru" href={abs(url('ru', path))} />
+        <link rel="alternate" hreflang="x-default" href={abs(url('en', path))} />
+        <meta property="og:url" content={abs(url(lang, path))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Silent Corner" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body style={accent && `--a:${accent}`}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="top">
+      <a class="logo" href={url(lang)}><img src="/favicon.svg" alt="" width="34" height="34" />Silent Corner</a>
+      <nav aria-label={t.menu}>
+        {nav.map((k) => <a href={url(lang, k)} aria-current={path === k || path.startsWith(`${k}/`) ? 'page' : undefined}>{t.nav[k]}</a>)}
+      </nav>
+      <a class="lang" href={url(other, noindex ? '' : path)} hreflang={other} lang={other} aria-label={t.switchLabel}><span class="wide">{t.switch}</span><span class="narrow">{other.toUpperCase()}</span></a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="band foot">
+      <p><b>Silent Corner</b><br />{t.footer}</p>
+      <ul>
+        <li><a href={LINKS.boosty}>Boosty</a></li>
+        <li><a href={LINKS.patreon}>Patreon</a></li>
+        <li><a href={LINKS.github}>GitHub</a></li>
+      </ul>
+    </footer>
+    <script>
+      // Short silent loops play by themselves only if motion is welcome; one clip with sound at a time.
+      const loops = document.querySelectorAll<HTMLVideoElement>('video.loop');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }));
+        loops.forEach((v) => io.observe(v));
+      }
+      document.addEventListener('play', (e) => {
+        if ((e.target as HTMLElement).matches?.('video.loop')) return;
+        document.querySelectorAll<HTMLVideoElement>('video:not(.loop)').forEach((v) => v !== e.target && v.pause());
+      }, true);
+    </script>
+  </body>
+</html>

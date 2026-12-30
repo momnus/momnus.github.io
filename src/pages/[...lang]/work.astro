@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Clip from '../../components/Clip.astro';
+import { work } from '../../data/work';
+import { langPaths, type Lang } from '../../data/site';
+import { ui } from '../../data/ui';
+export function getStaticPaths() {
+  return work.length ? langPaths() : [];
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<Base lang={lang} path="work" title={t.work.title} description={t.meta.work}>
+  <div class="band title"><h1>{t.work.title}</h1><p class="lead">{t.work.text}</p></div>
+  {work.map((w) => (
+    <section class="band first">
+      {w.clip && <Clip name={w.clip} label={w.title[lang]} />}
+      {w.youtube && <button type="button" class="yt" data-yt={w.youtube}>YouTube: {w.title[lang]}</button>}
+      <h2>{w.title[lang]}</h2><p class="when">{w.role[lang]}, {w.year}</p><p>{w.text[lang]}</p>
+    </section>
+  ))}
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1`;
+    f.allow = 'autoplay; fullscreen'; f.title = b.textContent ?? ''; f.className = 'yt';
+    b.replaceWith(f);
+  }));
+</script>

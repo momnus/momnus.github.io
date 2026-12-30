@@ -1,0 +1,29 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { tools } from '../../../data/tools';
+import { url } from '../../../data/site';
+import { ui } from '../../../data/ui';
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((post) => ({
+    params: { lang: post.data.lang === 'en' ? undefined : post.data.lang, slug: post.data.key }, props: { post },
+  }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'articles'> };
+const a = post.data, lang = a.lang, t = ui[lang];
+const { Content, headings } = await render(post);
+const tool = tools.find((x) => x.slug === a.tool);
+const day = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const h2 = headings.filter((h) => h.depth === 2);
+---
+<Base lang={lang} path={`articles/${a.key}`} title={a.title} description={a.description} type="article" accent={tool?.accent}>
+  <article class="band read">
+    <header>
+      <p class="when">{t.topics[a.topic]}, <time datetime={a.date.toISOString().slice(0, 10)}>{day.format(a.date)}</time>{a.updated && <Fragment>. {`${t.articles.updated} `}<time datetime={a.updated.toISOString().slice(0, 10)}>{day.format(a.updated)}</time></Fragment>}</p>
+      <h1>{a.title}</h1>
+    </header>
+    {h2.length > 2 && <nav class="toc" aria-label={a.title}><ul>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+    <div class="prose"><Content /></div>
+    {tool && <aside><p>{t.articles.tool}</p><ul class="rack"><li><a href={url(lang, `tools/${tool.slug}`)}><b>{tool.name}</b><span>{tool.line[lang]}</span></a></li></ul></aside>}
+  </article>
+</Base>

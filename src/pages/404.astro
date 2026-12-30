@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+import { ui } from '../data/ui';
+---
+<Base lang="en" title="404" description={ui.en.lost.text} noindex>
+  {(['en', 'ru'] as const).map((l, i) => (
+    <div class="band title" lang={l}>{i ? <h2>{ui[l].lost.title}</h2> : <h1>{ui[l].lost.title}</h1>}<p class="lead">{ui[l].lost.text}</p><p><a class="btn" href={url(l)}>{ui[l].lost.home}</a></p></div>
+  ))}
+</Base>

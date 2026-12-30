@@ -1,0 +1,219 @@
+---
+// The hero: a real two-wall corner. Direct sound and reflections are computed with image sources.
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  en: {
+    label: 'A corner of a room with a sound source and a listener', source: 'Source', listener: 'Listener',
+    move: 'Move the sound source. Drag it or use the arrow keys.', hint: 'Drag the source',
+    rows: ['Direct', 'Left wall', 'Right wall', 'Both walls'], ms: 'ms', db: 'dB',
+    treat: 'Put up absorbers', bare: 'Take absorbers down', clap: 'Clap',
+    note: 'Two walls 4 m long, sound slowed down 100 times. Levels are relative to the direct sound.',
+  },
+  ru: {
+    label: 'Угол комнаты с источником звука и слушателем', source: 'Источник', listener: 'Слушатель',
+    move: 'Передвинуть источник звука. Тяни мышью или стрелками.', hint: 'Подвигай источник',
+    rows: ['Прямой', 'Левая стена', 'Правая стена', 'Обе стены'], ms: 'мс', db: 'дБ',
+    treat: 'Повесить поглотители', bare: 'Снять поглотители', clap: 'Хлопнуть',
+    note: 'Две стены по 4 м, звук замедлен в 100 раз. Уровни - относительно прямого звука.',
+  },
+}[lang];
+
+// Isometric projection of the 4 x 4 x 4 m corner, 70 px per metre.
+const p = (x: number, y: number, z: number) => [320 + (x - y) * 60.62, 300 + (x + y) * 35 - z * 70].map((n) => +n.toFixed(1)).join(',');
+const quad = (...pts: number[][]) => pts.map((q) => p(q[0], q[1], q[2])).join(' ');
+
+// Absorber wedges: a 3 x 3 grid on each wall, ridges alternate direction.
+const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => {
+  const a = 0.2 + i * 1.22, b = a + 1.12, lo = 0.2 + j * 1.22, hi = lo + 1.12, d = 0.2;
+  const at = (u: number, v: number, w: number) => (wall ? [u, w, v] : [w, u, v]);
+  const flip = (i + j) % 2 === 0, mu = (a + b) / 2, mv = (lo + hi) / 2;
+  return {
+    wall,
+    faces: flip
+      ? [quad(at(a, hi, 0), at(b, hi, 0), at(b, mv, d), at(a, mv, d)), quad(at(a, mv, d), at(b, mv, d), at(b, lo, 0), at(a, lo, 0))]
+      : [quad(at(a, hi, 0), at(mu, hi, d), at(mu, lo, d), at(a, lo, 0)), quad(at(mu, hi, d), at(b, hi, 0), at(b, lo, 0), at(mu, lo, d))],
+  };
+})));
+---
+<div class="corner" data-corner data-treat={t.treat} data-bare={t.bare} data-ms={t.ms} data-db={t.db} data-locale={lang}>
+  <svg viewBox="60 0 520 590" role="group" aria-label={t.label}>
+    <defs>
+      <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#363d49" /><stop offset="1" stop-color="#171b21" /></linearGradient>
+      <linearGradient id="wr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14181d" /><stop offset="1" stop-color="#2a323c" /></linearGradient>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d222a" /><stop offset="1" stop-color="#48505e" /></linearGradient>
+    </defs>
+    <polygon points={quad([0, 0, 0], [0, 4, 0], [0, 4, 4], [0, 0, 4])} fill="url(#wl)" />
+    <polygon points={quad([0, 0, 0], [4, 0, 0], [4, 0, 4], [0, 0, 4])} fill="url(#wr)" />
+    <polygon points={quad([0, 0, 0], [4, 0, 0], [4, 4, 0], [0, 4, 0])} fill="url(#fl)" />
+    <polyline points={quad([0, 4, 4], [0, 0, 4], [4, 0, 4])} class="edge" />
+    <polyline points={quad([0, 4, 0], [4, 4, 0], [4, 0, 0])} class="edge" />
+    <g class="wedges">
+      {wedges.map((w) => w.faces.map((f, i) => <polygon points={f} class={`f${w.wall}${i}`} />))}
+    </g>
+    <g class="paths">
+      <polyline data-path="3" class="r" /><polyline data-path="2" class="r" /><polyline data-path="1" class="r" /><polyline data-path="0" class="d" />
+    </g>
+    <g class="hits">{[1, 2, 3, 3].map(() => <circle r="3.5" data-hit />)}</g>
+    <g class="pulses" aria-hidden="true">{[0, 1, 2, 3].map((i) => <circle r={i ? 4 : 5.5} data-pulse class={i ? 'r' : 'd'} />)}</g>
+    <g data-listener>
+      <line class="stem" y1="0" y2="105" /><ellipse class="foot" cy="105" rx="9" ry="5" />
+      <circle class="ring" r="15" data-ring /><circle class="ear" r="7" /><text y="-24">{t.listener}</text>
+    </g>
+    <g data-source tabindex="0" role="button" aria-label={t.move}>
+      <line class="stem" y1="0" y2="105" /><ellipse class="foot" cy="105" rx="9" ry="5" />
+      <circle class="grab" r="30" /><circle class="src" r="10" /><text y="-24">{t.source}</text>
+    </g>
+  </svg>
+  <div class="echo">
+    {t.rows.map((r, i) => (
+      <div class={`row ${i ? 'r' : 'd'}`} data-row>
+        <span>{r}</span><span class="track"><i data-tick></i></span><output data-val></output>
+      </div>
+    ))}
+    <div class="acts">
+      <button type="button" data-clap class="solid">{t.clap}</button>
+      <button type="button" data-toggle aria-pressed="false">{t.treat}</button>
+    </div>
+    <p>{t.note}</p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-corner]');
+  if (root) {
+    const all = <E extends Element>(q: string) => [...root.querySelectorAll<E>(q)];
+    const svg = root.querySelector('svg')!;
+    const paths = all<SVGPolylineElement>('[data-path]').sort((a, b) => +a.dataset.path! - +b.dataset.path!);
+    const pulses = all<SVGCircleElement>('[data-pulse]'), hits = all<SVGCircleElement>('[data-hit]');
+    const rows = all<HTMLElement>('[data-row]'), ticks = all<HTMLElement>('[data-tick]'), vals = all<HTMLElement>('[data-val]');
+    const src = root.querySelector<SVGGElement>('[data-source]')!, ear = root.querySelector<SVGGElement>('[data-listener]')!;
+    const ring = root.querySelector<SVGCircleElement>('[data-ring]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!, clap = root.querySelector<HTMLButtonElement>('[data-clap]')!;
+
+    type P = [number, number];
+    const C = 343, H = 1.5, SPAN = 30; // speed of sound, ear height in metres, readout width in ms
+    const L: P = [2.7, 1.35], S: P = [1.15, 2.75];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let treated = false;
+    let routes: { pts: P[]; len: number; db: number }[] = [];
+
+    const px = ([x, y]: P): P => [320 + (x - y) * 60.62, 300 + (x + y) * 35 - H * 70];
+    const dist = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const num = new Intl.NumberFormat(root.dataset.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'negative' });
+
+    /** Image-source method for two perpendicular walls: x = 0 (left) and y = 0 (right). */
+    function solve() {
+      const [sx, sy] = S, [lx, ly] = L;
+      const tx = sx / (sx + lx), ty = sy / (sy + ly);
+      const left: P = [0, sy + (ly - sy) * tx], right: P = [sx + (lx - sx) * ty, 0];
+      const onLeft: P = [0, Math.abs(-sy + (ly + sy) * tx)], onRight: P = [Math.abs(-sx + (lx + sx) * ty), 0];
+      const both = tx < ty ? [onLeft, onRight] : [onRight, onLeft];
+      const alpha = treated ? 0.9 : 0.05; // energy absorbed per bounce
+      const loss = 10 * Math.log10(1 - alpha), d = dist(S, L);
+      const make = (pts: P[], len: number, bounces: number) => ({ pts, len, db: 20 * Math.log10(d / len) + bounces * loss });
+      routes = [
+        make([S, L], d, 0),
+        make([S, left, L], Math.hypot(sx + lx, sy - ly), 1),
+        make([S, right, L], Math.hypot(sx - lx, sy + ly), 1),
+        make([S, ...both, L], Math.hypot(sx + lx, sy + ly), 2),
+      ];
+    }
+
+    function draw() {
+      solve();
+      const at = (el: Element, p: P) => el.setAttribute('transform', `translate(${px(p)})`);
+      at(src, S); at(ear, L);
+      routes.forEach((r, i) => {
+        const shine = Math.max(0.1, 1 + r.db / 26);
+        const late = ((r.len - routes[0].len) / C) * 1000;
+        paths[i].setAttribute('points', r.pts.map((p) => px(p).join()).join(' '));
+        paths[i].style.opacity = pulses[i].style.opacity = String(shine);
+        ticks[i].style.left = `${Math.min(100, (late / SPAN) * 100)}%`;
+        ticks[i].style.opacity = String(shine);
+        vals[i].textContent = `${num.format(late)} ${root!.dataset.ms}  ${num.format(Object.is(r.db, -0) ? 0 : r.db)} ${root!.dataset.db}`;
+      });
+      [routes[1].pts[1], routes[2].pts[1], routes[3].pts[1], routes[3].pts[2]].forEach((p, i) => at(hits[i], p));
+    }
+
+    function place(x: number, y: number) {
+      const lim = (v: number) => Math.min(3.7, Math.max(0.45, v));
+      const next: P = [lim(x), lim(y)];
+      if (dist(next, L) < 0.5) return;
+      [S[0], S[1]] = next;
+      draw();
+    }
+    const drag = (e: PointerEvent) => {
+      const m = svg.getScreenCTM();
+      if (!m) return;
+      const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      const u = (q.x - 320) / 60.62, v = (q.y - 300 + H * 70) / 35;
+      place((u + v) / 2, (v - u) / 2);
+    };
+    src.addEventListener('pointerdown', (e) => { src.setPointerCapture(e.pointerId); src.addEventListener('pointermove', drag); });
+    for (const end of ['pointerup', 'pointercancel'] as const) src.addEventListener(end, () => src.removeEventListener('pointermove', drag));
+    src.addEventListener('keydown', (e) => {
+      const step: Record<string, P> = { ArrowLeft: [-0.1, 0.1], ArrowRight: [0.1, -0.1], ArrowUp: [-0.1, -0.1], ArrowDown: [0.1, 0.1] };
+      const d = step[e.key];
+      if (d) { e.preventDefault(); place(S[0] + d[0], S[1] + d[1]); }
+    });
+    toggle.addEventListener('click', () => {
+      treated = !treated;
+      root.classList.toggle('treated', treated);
+      toggle.setAttribute('aria-pressed', String(treated));
+      toggle.textContent = (treated ? root.dataset.bare : root.dataset.treat)!;
+      draw();
+    });
+
+    // One clap: a short noise burst sent through the four computed paths.
+    let ctx: AudioContext | undefined;
+    clap.addEventListener('click', async () => {
+      ctx ??= new AudioContext();
+      await ctx.resume();
+      const n = Math.round(ctx.sampleRate * 0.03), buf = ctx.createBuffer(1, n, ctx.sampleRate), data = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.exp((-i / n) * 9);
+      const node = ctx.createBufferSource(), t0 = ctx.currentTime + 0.03;
+      node.buffer = buf;
+      for (const r of routes) {
+        const from = r.pts[r.pts.length - 2];
+        const delay = new DelayNode(ctx, { delayTime: (r.len - routes[0].len) / C });
+        const gain = new GainNode(ctx, { gain: 0.35 * 10 ** (r.db / 20) });
+        // The listener faces the corner, so left and right follow the x - y axis.
+        const pan = new StereoPannerNode(ctx, { pan: Math.max(-1, Math.min(1, (from[0] - from[1] - (L[0] - L[1])) / (Math.SQRT2 * (dist(from, L) || 1)))) });
+        node.connect(delay).connect(gain).connect(pan).connect(ctx.destination);
+      }
+      node.start(t0);
+      fire = performance.now();
+    });
+
+    let fire = 0, raf = 0;
+    const SLOW = 100, LOOP = 3800;
+    function frame(now: number) {
+      const t = (now - fire) % LOOP / 1000;
+      let flash = 0;
+      routes.forEach((r, i) => {
+        let left = (t * C) / SLOW;
+        const arrived = (left - r.len) / (C / SLOW);
+        if (arrived >= 0) flash = Math.max(flash, (1 - arrived / 0.35) * Math.max(0, 1 + r.db / 26));
+        rows[i].classList.toggle('on', arrived >= 0 && arrived < 0.35);
+        pulses[i].style.visibility = arrived < 0 ? 'visible' : 'hidden';
+        if (arrived >= 0) return;
+        for (let k = 1; k < r.pts.length; k++) {
+          const seg = dist(r.pts[k - 1], r.pts[k]);
+          if (left <= seg) {
+            const f = left / seg, a = r.pts[k - 1], b = r.pts[k];
+            pulses[i].setAttribute('transform', `translate(${px([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f])})`);
+            break;
+          }
+          left -= seg;
+        }
+      });
+      ring.style.opacity = String(flash);
+      raf = requestAnimationFrame(frame);
+    }
+    draw();
+    if (still) pulses.forEach((c) => (c.style.visibility = 'hidden'));
+    else new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(frame); }).observe(svg);
+  }
+</script>

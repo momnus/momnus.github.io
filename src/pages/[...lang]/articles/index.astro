@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { langPaths, type Lang } from '../../../data/site';
+import { ui } from '../../../data/ui';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<Base lang={lang} path="articles" title={t.articles.title} description={t.meta.articles}>
+  <div class="band title"><h1>{t.articles.title}</h1><p class="lead">{t.articles.text}</p></div>
+  <div class="band first"><ArticleList lang={lang} level="h2" /></div>
+</Base>

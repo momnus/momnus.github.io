@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Clip from '../../../components/Clip.astro';
+import { byGroup, type Tool } from '../../../data/tools';
+import { shotOf } from '../../../data/shots';
+import { LINKS, clip, langPaths, url, type Lang } from '../../../data/site';
+import { ui } from '../../../data/ui';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const groups: [string, string, Tool[]][] = [[t.tools.plugins, t.tools.pluginsText, byGroup('plugin')], [t.tools.engine, t.tools.engineText, byGroup('engine')]];
+---
+<Base lang={lang} path="tools" title={t.tools.title} description={t.meta.tools}>
+  <div class="band title"><h1>{t.tools.title}</h1></div>
+  {groups.map(([name, text, list], i) => (
+    <section class={`band ${i ? 'alt' : 'first'}`}>
+      <div class="head"><h2>{name}</h2><p>{text}</p></div>
+      <ul class="shelf">
+        {list.map((x) => {
+          const shot = shotOf(x);
+          return (
+            <li style={`--a:${x.accent}`}>
+              <a href={url(lang, `tools/${x.slug}`)}>
+                {shot ? <Image src={shot} alt="" widths={[400, 640, 840]} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 400px" /> : x.clip && <img src={clip(x.clip[lang]).poster} alt="" loading="lazy" width="1280" height="720" />}
+                <b>{x.name}</b><span>{x.line[lang]}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+  <section class="band split">
+    <div><h2>{t.tools.jsfx}</h2><p>{t.tools.jsfxText}</p><p><a class="btn" href={LINKS.allTools[lang]}>{t.tools.jsfxGet}</a></p></div>
+    <Clip name="boosty-jsfx-all13-showcase" label={t.tools.jsfx} />
+  </section>
+</Base>

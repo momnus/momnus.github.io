@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LINKS, langPaths, type Lang } from '../../data/site';
+import { ui } from '../../data/ui';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].about;
+const links = [['Boosty', LINKS.boosty, t.boosty], ['Patreon', LINKS.patreon, t.patreon], ['GitHub', LINKS.github, t.github]];
+---
+<Base lang={lang} path="about" title={t.title} description={ui[lang].meta.about}>
+  <div class="band title"><h1>{t.title}</h1></div>
+  <div class="band first split">
+    <div class="prose">{t.body.map((p) => <p>{p}</p>)}</div>
+    <div><h2>{t.find}</h2><ul class="rack one">{links.map(([n, h, d]) => <li><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div>
+  </div>
+</Base>

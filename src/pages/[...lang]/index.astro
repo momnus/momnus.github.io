@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Corner from '../../components/Corner.astro';
+import Hear from '../../components/Hear.astro';
+import Clip from '../../components/Clip.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { byGroup } from '../../data/tools';
+import { langPaths, url, type Lang } from '../../data/site';
+import { ui } from '../../data/ui';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const engine = byGroup('engine').filter((x) => x.clip);
+---
+<Base lang={lang} description={t.meta.home}>
+  <section class="hero">
+    <div class="say">
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.lead}</p>
+      <p class="acts"><a class="btn solid" href={url(lang, 'tools')}>{t.hero.tools}</a><a class="btn" href={url(lang, 'articles')}>{t.hero.articles}</a></p>
+    </div>
+    <Corner lang={lang} />
+  </section>
+  <Hear lang={lang} />
+  <section class="band alt">
+    <div class="head"><h2>{t.engine.title}</h2><p>{t.engine.text}</p></div>
+    <div class="pair">
+      {engine.map((x) => (
+        <article style={`--a:${x.accent}`}>
+          <Clip name={x.clip![lang]} label={x.name} />
+          <h3><a href={url(lang, `tools/${x.slug}`)}>{x.name}</a></h3>
+          <p>{x.line[lang]}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="band">
+    <div class="head"><h2>{t.latest.title}</h2><p><a href={url(lang, 'articles')}>{t.latest.all}</a></p></div>
+    <ArticleList lang={lang} limit={5} />
+  </section>
+</Base>

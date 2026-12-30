@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Clip from '../../../components/Clip.astro';
+import { tools, type Tool } from '../../../data/tools';
+import { shotOf } from '../../../data/shots';
+import { langPaths, url, type Lang } from '../../../data/site';
+import { ui } from '../../../data/ui';
+export function getStaticPaths() {
+  return langPaths().flatMap(({ params, props }) => tools.map((tool) => ({ params: { ...params, slug: tool.slug }, props: { ...props, tool } })));
+}
+const { lang, tool: x } = Astro.props as { lang: Lang; tool: Tool };
+const t = ui[lang];
+const shot = shotOf(x);
+---
+<Base lang={lang} path={`tools/${x.slug}`} title={`${x.name}: ${x.line[lang]}`} description={x.lead[lang]} accent={x.accent} image={x.clip ? `/media/posters/${x.clip[lang]}.webp` : undefined}>
+  <div class="band title tool">
+    <div><h1>{x.name}</h1><p class="lead">{x.lead[lang]}</p></div>
+    <p class="acts"><a class="btn solid" href={x.get[lang]}>{x.getLabel[lang]}</a>{x.article && <a class="btn" href={url(lang, `articles/${x.article}`)}>{t.tool.article}</a>}</p>
+  </div>
+  {(x.clip || shot) && (
+    <div class="band stage">
+      {x.clip ? <Clip name={x.clip[lang]} label={x.name} note={x.clipNote?.[lang]} /> : shot && <Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" />}
+    </div>
+  )}
+  <section class="band split">
+    <div><h2>{t.tool.does}</h2><ul class="does">{x.facts[lang].map((f) => <li>{f}</li>)}</ul></div>
+    <div><h2>{t.tool.specs}</h2>
+      <dl>{x.version && <div><dt>{t.tool.version}</dt><dd>{x.version}</dd></div>}{x.specs[lang].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+  {x.clip && shot && <div class="band stage"><Image src={shot} alt={x.name} widths={[640, 1000, 1320]} sizes="(max-width: 1240px) 92vw, 1240px" /></div>}
+  <nav class="band alt" aria-label={t.tool.other}>
+    <h2>{t.tool.other}</h2>
+    <ul class="rack">{tools.filter((o) => o.group === x.group && o !== x).map((o) => <li style={`--a:${o.accent}`}><a href={url(lang, `tools/${o.slug}`)}><b>{o.name}</b><span>{o.line[lang]}</span></a></li>)}</ul>
+  </nav>
+</Base>

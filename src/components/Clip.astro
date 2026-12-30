@@ -1,0 +1,10 @@
+---
+import { clip } from '../data/site';
+interface Props { name: string; label: string; note?: string }
+const { name, label, note } = Astro.props;
+const c = clip(name);
+---
+<figure class="clip">
+  <video controls preload="none" playsinline poster={c.poster} src={c.src} aria-label={label}></video>
+  {note && <figcaption>{note}</figcaption>}
+</figure>

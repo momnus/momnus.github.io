@@ -1,0 +1,44 @@
+---
+// One player, a list of plugins next to it. Without scripts each row is a plain link to the plugin page.
+import Clip from './Clip.astro';
+import { byGroup } from '../data/tools';
+import { clip, url, type Lang } from '../data/site';
+import { ui } from '../data/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const list = byGroup('plugin').filter((x) => x.clip && x.clipNote);
+const t = ui[lang];
+---
+<section class="band hear" data-hear style={`--a:${list[0].accent}`}>
+  <div class="head"><h2>{t.hear.title}</h2><p>{t.hear.text}</p></div>
+  <div class="deck">
+    <Clip name={list[0].clip![lang]} label={list[0].name} />
+    <ul>
+      {list.map((x, i) => (
+        <li style={`--a:${x.accent}`}>
+          <a href={url(lang, `tools/${x.slug}`)} data-pick={JSON.stringify({ ...clip(x.clip![lang]), name: x.name, accent: x.accent })} aria-current={i ? undefined : 'true'}>
+            <b>{x.name}</b><span>{x.line[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="more"><a data-more href={url(lang, `tools/${list[0].slug}`)}>{t.hear.more}</a></p>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-hear]');
+  if (box) {
+    const video = box.querySelector('video')!, more = box.querySelector<HTMLAnchorElement>('[data-more]')!;
+    const picks = [...box.querySelectorAll<HTMLAnchorElement>('[data-pick]')];
+    picks.forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const d = JSON.parse(a.dataset.pick!), playing = !video.paused;
+      picks.forEach((x) => (x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')));
+      box.style.setProperty('--a', d.accent);
+      video.poster = d.poster; video.src = d.src; video.setAttribute('aria-label', d.name);
+      more.href = a.href;
+      if (playing) video.play();
+    }));
+  }
+</script>
