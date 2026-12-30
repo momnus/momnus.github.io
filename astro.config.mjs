@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// The address the site is built for. While it is a temporary github.io one, pages ask search engines not to index them.
-const site = process.env.SITE_URL ?? 'https://momnus.github.io';
+// The address the site is built for. On a temporary github.io address (SITE_URL) pages ask search engines not to index them.
+const site = process.env.SITE_URL ?? 'https://silentcorner.dev';
 
 export default defineConfig({
   site,
