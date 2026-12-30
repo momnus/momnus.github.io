@@ -188,7 +188,7 @@ export const tools: Tool[] = [
       en: [['For', 'Unity, Unreal Engine, FMOD Studio'], ['Price', 'Free, open source']],
       ru: [['Для', 'Unity, Unreal Engine, FMOD Studio'], ['Цена', 'Бесплатно, открытый код']],
     },
-    image: 'fmod-user-properties-studio-panel.png',
+    image: 'fmod-user-properties-studio-panel.png', article: 'fmod-user-properties',
     get: { en: 'https://github.com/momnus/FmodUserProperties', ru: 'https://github.com/momnus/FmodUserProperties' },
     getLabel: { en: 'Open on GitHub', ru: 'Открыть на GitHub' },
   },

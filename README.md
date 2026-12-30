@@ -27,4 +27,4 @@ SC_SOURCE=<working repo> SC_WIND=<WindField clips> npm run import
 
 Existing clips are not overwritten: delete the old file from `public/media` first. Git keeps every version of a clip, so add finished ones only.
 
-The domain is set by `site` in `astro.config.mjs` and by the sitemap line in `public/robots.txt`.
+The address is set by `site` in `astro.config.mjs`. On a `github.io` address every page carries `noindex`; with an own domain this goes away by itself.

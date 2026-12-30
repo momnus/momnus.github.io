@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LINKS, langPaths, type Lang } from '../../data/site';
+import { LINKS, langPaths, url, type Lang } from '../../data/site';
 import { ui } from '../../data/ui';
 export function getStaticPaths() {
   return langPaths();
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].about;
-const links = [['Boosty', LINKS.boosty, t.boosty], ['Patreon', LINKS.patreon, t.patreon], ['GitHub', LINKS.github, t.github]];
+const links = [[t.write, `mailto:${LINKS.mail}`, LINKS.mail], ['Boosty', LINKS.boosty, t.boosty], ['Patreon', LINKS.patreon, t.patreon], ['GitHub', LINKS.github, t.github]];
 ---
 <Base lang={lang} path="about" title={t.title} description={ui[lang].meta.about}>
   <div class="band title"><h1>{t.title}</h1></div>
@@ -15,4 +15,8 @@ const links = [['Boosty', LINKS.boosty, t.boosty], ['Patreon', LINKS.patreon, t.
     <div class="prose">{t.body.map((p) => <p>{p}</p>)}</div>
     <div><h2>{t.find}</h2><ul class="rack one">{links.map(([n, h, d]) => <li><a href={h}><b>{n}</b><span>{d}</span></a></li>)}</ul></div>
   </div>
+  <section class="band alt">
+    <div class="head"><h2>{t.have}</h2></div>
+    <ul class="rack">{t.list.map(([n, d, path]) => <li><a href={url(lang, path)}><b>{n}</b><span>{d}</span></a></li>)}</ul>
+  </section>
 </Base>

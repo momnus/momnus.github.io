@@ -18,6 +18,7 @@ const skipVideo = process.argv.includes('--skip-video');
 // slug on the site -> [English file, Russian file, first published, updated, topic, related tool]
 const ARTICLES = {
   'wwise-multiposition-car-music': ['wwise-multiposition-car-music-en', 'wwise-multiposition-car-music', '2026-12-30', null, 'wwise', 'car-music'],
+  'fmod-user-properties': ['fmod-user-properties-unity-ue-en', 'fmod-user-properties-unity-ue', '2026-12-29', null, 'fmod', 'fmod-user-properties'],
   'windfield-ue5-geometry-wind': ['windfield-ue5-geometry-wind-en', 'windfield-ue5-geometry-wind', '2026-12-09', null, 'unreal', 'windfield'],
   'windfield-ue5-under-the-hood': ['windfield-ue5-under-the-hood-en', 'windfield-ue5-under-the-hood', '2026-12-09', null, 'unreal', 'windfield'],
   'sc-lowclamp': ['low-end-punch-strip-en', 'low-end-punch-strip-ru', '2026-12-09', '2026-12-22', 'plugins', 'lowclamp'],

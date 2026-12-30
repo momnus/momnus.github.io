@@ -8,6 +8,8 @@ import { work } from '../data/work';
 interface Props { lang: Lang; path?: string; title?: string; description: string; image?: string; type?: 'website' | 'article'; accent?: string; noindex?: boolean }
 const { lang, path = '', title, description, image = '/og.jpg', type = 'website', accent, noindex } = Astro.props;
 const t = ui[lang];
+// The temporary github.io address must not end up in search results.
+const hidden = Astro.site!.hostname.endsWith('.github.io');
 const other: Lang = lang === 'en' ? 'ru' : 'en';
 const abs = (p: string) => new URL(p, Astro.site).href;
 const full = title ? `${title} - Silent Corner` : t.site;
@@ -22,7 +24,8 @@ const nav = (['work', 'tools', 'articles', 'about'] as const).filter((k) => k !=
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e1013" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {noindex ? <meta name="robots" content="noindex" /> : (
+    {(noindex || hidden) && <meta name="robots" content="noindex" />}
+    {!noindex && (
       <Fragment>
         <link rel="canonical" href={abs(url(lang, path))} />
         <link rel="alternate" hreflang="en" href={abs(url('en', path))} />
@@ -55,6 +58,7 @@ const nav = (['work', 'tools', 'articles', 'about'] as const).filter((k) => k !=
         <li><a href={LINKS.boosty}>Boosty</a></li>
         <li><a href={LINKS.patreon}>Patreon</a></li>
         <li><a href={LINKS.github}>GitHub</a></li>
+        <li><a href={`mailto:${LINKS.mail}`}>{t.about.write}</a></li>
       </ul>
     </footer>
     <script>
