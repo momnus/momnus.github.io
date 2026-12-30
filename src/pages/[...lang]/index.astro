@@ -23,8 +23,7 @@ const engine = byGroup('engine').filter((x) => x.clip);
     </div>
     <Corner lang={lang} />
   </section>
-  <Hear lang={lang} />
-  <section class="band alt">
+  <section class="band">
     <div class="head"><h2>{t.engine.title}</h2><p>{t.engine.text}</p></div>
     <div class="pair">
       {engine.map((x) => (
@@ -36,6 +35,7 @@ const engine = byGroup('engine').filter((x) => x.clip);
       ))}
     </div>
   </section>
+  <Hear lang={lang} />
   <section class="band">
     <div class="head"><h2>{t.latest.title}</h2><p><a href={url(lang, 'articles')}>{t.latest.all}</a></p></div>
     <ArticleList lang={lang} limit={5} />

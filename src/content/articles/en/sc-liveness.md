@@ -150,4 +150,4 @@ Where this works in 1.0.1. LIVENESS must **sit before the instrument and pass MI
 - **Ableton Live, Cubase, Nuendo** - not supported: there the VST3 build is an audio effect, it goes after the instrument and does not pass MIDI to it;
 - **FL Studio, Studio One** - not tested.
 
-The release archive and the whole **Silent Corner** line (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) are available on [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-liveness-en&utm_content=footer).
+Download the plugin on [its page](/tools/liveness/). The rest of the **Silent Corner** line: [SC LOWCLAMP](/tools/lowclamp/), [SC VOXSLOT](/tools/voxslot/), [SC AEROSTAGE](/tools/aerostage/), [SC TRISNAP](/tools/trisnap/), [SC ENDRISE](/tools/endrise/), [SC Tonal Analyzer](/tools/tonal-analyzer/).

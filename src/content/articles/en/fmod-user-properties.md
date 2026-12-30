@@ -18,7 +18,7 @@ Usually all of this lives in a separate table in the engine, and that table has 
 
 The simplest option that comes to mind is to store these numbers and strings right on the event. FMOD Studio has **User Properties** for that: you set them in the editor, they get built into the bank, and the game reads them with one call. It is a small feature, the manual gives it half a page, and it is easy to walk past. Below I show how to add properties, how to read them in Unity and Unreal Engine, what real projects hang on them, and where they let you down.
 
-To avoid retelling the documentation I built a test bench: an FMOD Studio 2.03.09 project with nine events, a demo scene in Unity 6 and a UE 5.5 project. The screenshots and numbers in this article come from it, and the whole bench is in the archive attached to the [Boosty post](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=fmod-user-properties-unity-ue-en&utm_content=intro), so you can open it and poke around. Along the way the bench caught me making mistakes a couple of times, and I will tell you about those too.
+To avoid retelling the documentation I built a test bench: an FMOD Studio 2.03.09 project with nine events, a demo scene in Unity 6 and a UE 5.5 project. The screenshots and numbers in this article come from it, and the whole bench is in the [archive](/tools/fmod-user-properties/), so you can open it and poke around. Along the way the bench caught me making mistakes a couple of times, and I will tell you about those too.
 
 ---
 
@@ -629,4 +629,4 @@ I did not run anything under FMOD 2.02: the signatures are the same there, but t
 - [Properties of nested events](https://qa.fmod.com/t/user-properties-for-referenced-nested-events/22370)
 - [Localisation approaches](https://qa.fmod.com/t/localization-approaches/24555)
 
-The archive with the code and the demo project is attached to the [Boosty post](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=fmod-user-properties-unity-ue-en&utm_content=footer). The rest of my tools live there too, including the wind plugin mentioned above: [what it does](/articles/windfield-ue5-geometry-wind/) and [how it works inside](/articles/windfield-ue5-under-the-hood/).
+The archive with the code and the demo project is on the [examples page](/tools/fmod-user-properties/). The rest of my [tools](/tools/) are next to it, including the wind plugin mentioned above: [what it does](/articles/windfield-ue5-geometry-wind/) and [how it works inside](/articles/windfield-ue5-under-the-hood/).

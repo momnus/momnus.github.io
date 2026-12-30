@@ -122,4 +122,4 @@ The Windows x64 release package **`SC-LOWCLAMP-v1.1.0-Win64.zip`** (8.9 MB) incl
 
 To install on Windows 10/11 x64, copy `SC LOWCLAMP.vst3` into **`%LOCALAPPDATA%\Programs\Common\VST3\`** (no admin rights needed; create the folder if it does not exist; the fallback with admin rights is `C:\Program Files\Common Files\VST3\`) and rescan plugins in your DAW.
 
-The release archive, source code, and the whole **Silent Corner** line (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) are available on [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=low-end-punch-strip-en&utm_content=footer).
+Download the plugin on [its page](/tools/lowclamp/). The rest of the **Silent Corner** line: [SC VOXSLOT](/tools/voxslot/), [SC AEROSTAGE](/tools/aerostage/), [SC TRISNAP](/tools/trisnap/), [SC ENDRISE](/tools/endrise/), [SC LIVENESS](/tools/liveness/), [SC Tonal Analyzer](/tools/tonal-analyzer/).

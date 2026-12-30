@@ -145,7 +145,7 @@ WindListener->SetMovementAirflowScale(0.55f);
 
 Во второй статье я залезу глубже под капот и покажу, на какой физике и математике всё это держится: зачем порывам спектр фон Кармана и пуассоновский поток, откуда берётся формула поющих проводов `f = 0.2 * U / d` (число Струхаля), как считаются резонанс Гельмгольца в комнатах и 3D-фронты. А покрутить все формулы руками в браузере можно в интерактивной документации `Docs/WindField-Explained.html` внутри архива плагина.
 
-Исходный код открыт на [GitHub](https://github.com/momnus/WindField). Архивы `WindField v2.4.3` можно скачать бесплатно в [посте релиза на Boosty (Silent Corner)](https://boosty.to/silentcorner/posts/2de932a2-cdb8-46ad-9e81-1e8aa0655455), а остальные плагины VST3/CLAP (включая `SC Tonal Analyzer`) и технические разборы я выкладываю на [Silent Corner](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=windfield-ue5-geometry-wind&utm_content=footer).
+Исходный код открыт на [GitHub](https://github.com/momnus/WindField). Архивы `WindField v2.4.3` можно скачать бесплатно на [странице WindField](/ru/tools/windfield/), а остальные плагины VST3/CLAP (включая `SC Tonal Analyzer`) и технические разборы лежат в разделах [Инструменты](/ru/tools/) и [Статьи](/ru/articles/).
 
 ---
 

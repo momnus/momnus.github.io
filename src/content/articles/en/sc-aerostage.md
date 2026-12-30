@@ -136,4 +136,4 @@ Your own settings go through the **preset menu**: `Save as`, `Import`, `Export` 
 
 **Windows 10/11 x64 setup:** copy `SC AEROSTAGE.vst3` into `%LOCALAPPDATA%\Programs\Common\VST3\` (**no admin rights needed**; create the folder if it does not exist; the fallback with admin rights is `C:\Program Files\Common Files\VST3\`) and restart your DAW. Look for `SC AEROSTAGE` under vendor `Silent Corner`.
 
-The release archive, source code, and the whole **Silent Corner** line (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) are available on [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-aerostage-en&utm_content=footer).
+Download the plugin on [its page](/tools/aerostage/). The rest of the **Silent Corner** line: [SC LOWCLAMP](/tools/lowclamp/), [SC VOXSLOT](/tools/voxslot/), [SC TRISNAP](/tools/trisnap/), [SC ENDRISE](/tools/endrise/), [SC LIVENESS](/tools/liveness/), [SC Tonal Analyzer](/tools/tonal-analyzer/).

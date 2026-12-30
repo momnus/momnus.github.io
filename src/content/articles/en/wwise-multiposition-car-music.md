@@ -19,7 +19,7 @@ We were not happy with that and started looking for a way to put the music into 
 
 We ended up with three events and code that kept them together. It worked. Channel masks, which let you do it with a single event, did not occur to us back then. I will show both how we did it and how to do it with less effort.
 
-The numbers below are measurements from a test bench: I built a separate demo (its music is synthesized by a script) and recorded what the driver hears in each ear. The bench is in the archive attached to the [Boosty post](https://boosty.to/silentcorner/posts/a0ef74a7-4020-4352-9bfe-3ff26ce406fe?utm_source=article&utm_medium=cta&utm_campaign=wwise-multiposition-car-music-en&utm_content=intro), so you can open it and go for a drive.
+The numbers below are measurements from a test bench: I built a separate demo (its music is synthesized by a script) and recorded what the driver hears in each ear. The bench is in the [archive](/tools/car-music/), so you can open it and go for a drive.
 
 <figure class="clip"><video controls preload="none" playsinline poster="/media/posters/03-driver-view-en.webp" src="/media/03-driver-view-en.mp4"></video><figcaption>The view from the driver's seat at 180 km/h (112 mph). The head turns, the speakers stay in the car (12 s, with sound, best in headphones).</figcaption></figure>
 
@@ -269,7 +269,7 @@ What I have not tested:
 - other versions: the bench is built with Wwise 2023.1, Unity 2022.3 and UE 5.3 on Windows;
 - diffraction from Spatial Audio. According to the documentation, a sound with it is always treated as `MultiDirections`, whatever you choose.
 
-The components for Unity and Unreal, the demo scene, the Wwise project with ready banks and the measuring program are in the [archive](https://boosty.to/silentcorner/posts/a0ef74a7-4020-4352-9bfe-3ff26ce406fe?utm_source=article&utm_medium=cta&utm_campaign=wwise-multiposition-car-music-en&utm_content=footer), and the README explains step by step how to run them. And if you handle music in a moving object differently, tell me in the comments, I would love to compare notes.
+The components for Unity and Unreal, the demo scene, the Wwise project with ready banks and the measuring program are in the [archive](/tools/car-music/), and the README explains step by step how to run them. The source code is open on [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), MIT license. And if you handle music in a moving object differently, [write to me](/about/), I would love to compare notes.
 
 ---
 

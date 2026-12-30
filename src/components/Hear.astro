@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const list = byGroup('plugin').filter((x) => x.clip && x.clipNote);
 const t = ui[lang];
 ---
-<section class="band hear" data-hear style={`--a:${list[0].accent}`}>
+<section class="band alt hear" data-hear style={`--a:${list[0].accent}`}>
   <div class="head"><h2>{t.hear.title}</h2><p>{t.hear.text}</p></div>
   <div class="deck">
     <Clip name={list[0].clip![lang]} label={list[0].name} />

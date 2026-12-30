@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const groups: [string, string, Tool[]][] = [[t.tools.plugins, t.tools.pluginsText, byGroup('plugin')], [t.tools.engine, t.tools.engineText, byGroup('engine')]];
+const groups: [string, string, Tool[]][] = [[t.tools.engine, t.tools.engineText, byGroup('engine')], [t.tools.plugins, t.tools.pluginsText, byGroup('plugin')]];
 ---
 <Base lang={lang} path="tools" title={t.tools.title} description={t.meta.tools}>
   <div class="band title"><h1>{t.tools.title}</h1></div>

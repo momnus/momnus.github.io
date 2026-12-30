@@ -145,7 +145,7 @@ The plugin is completely free and open source under the **MIT** license, so you 
 
 In the second article I go deeper under the hood and show the physics and math that hold all of this together: why gusts need a von Karman spectrum and a Poisson process, where the singing-wire formula `f = 0.2 * U / d` (the Strouhal number) comes from, and how Helmholtz resonance in rooms and the 3D fronts are calculated. If you want to play with all the formulas yourself in a browser, there's interactive documentation in `Docs/WindField-Explained.html` inside the plugin archive.
 
-The source code is on [GitHub](https://github.com/momnus/WindField). You can download the `WindField v2.4.3` archives for free from the [WindField v2.4.3 release post on Boosty (Silent Corner)](https://boosty.to/silentcorner/posts/8e9b6517-41dc-4687-ac17-7e27f9aee048). My other VST3/CLAP plugins (including `SC Tonal Analyzer`) and technical breakdowns are on [Silent Corner](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=windfield-ue5-geometry-wind-en&utm_content=footer).
+The source code is on [GitHub](https://github.com/momnus/WindField). You can download the `WindField v2.4.3` archives for free on the [WindField page](/tools/windfield/). My other VST3/CLAP plugins (including `SC Tonal Analyzer`) and technical breakdowns are in [Tools](/tools/) and [Articles](/articles/).
 
 ---
 

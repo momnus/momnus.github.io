@@ -132,4 +132,4 @@ DSP-ядро `TriSnapDSP` написано на **чистом C++20** без з
 
 **Установка на Windows 10/11 x64:** скопируйте папку `SC TRISNAP.vst3` в `%LOCALAPPDATA%\Programs\Common\VST3\` (**права администратора не нужны**; если папки нет - создайте её; запасной путь с правами администратора - `C:\Program Files\Common Files\VST3\`) и перезапустите DAW. Ищите `SC TRISNAP` у производителя `Silent Corner`.
 
-Релизный архив, исходники и вся линейка **Silent Corner** (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) доступны на [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-trisnap-ru&utm_content=footer).
+Скачать плагин можно на [его странице](/ru/tools/trisnap/). Остальная линейка **Silent Corner**: [SC LOWCLAMP](/ru/tools/lowclamp/), [SC VOXSLOT](/ru/tools/voxslot/), [SC AEROSTAGE](/ru/tools/aerostage/), [SC ENDRISE](/ru/tools/endrise/), [SC LIVENESS](/ru/tools/liveness/), [SC Tonal Analyzer](/ru/tools/tonal-analyzer/).

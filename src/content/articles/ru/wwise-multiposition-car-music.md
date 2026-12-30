@@ -19,7 +19,7 @@ tool: "car-music"
 
 В итоге у нас было три ивента и код, который держал их вместе. Это работало. А до масок каналов, с которыми хватает одного ивента, мы тогда не додумались. Расскажу и как делали мы, и как сделать проще.
 
-Цифры ниже - замеры со стенда: я собрал отдельное демо (музыку для него синтезировал скриптом) и записал, что слышит водитель в каждом ухе. Стенд лежит в архиве к [посту на Boosty](https://boosty.to/silentcorner/posts/fb2460fe-a2ca-473e-bfd0-bb4210d5fd2f?utm_source=article&utm_medium=cta&utm_campaign=wwise-multiposition-car-music&utm_content=intro), его можно открыть и покататься.
+Цифры ниже - замеры со стенда: я собрал отдельное демо (музыку для него синтезировал скриптом) и записал, что слышит водитель в каждом ухе. Стенд лежит в [архиве](/ru/tools/car-music/), его можно открыть и покататься.
 
 <figure class="clip"><video controls preload="none" playsinline poster="/media/posters/03-driver-view.webp" src="/media/03-driver-view.mp4"></video><figcaption>Вид с места водителя, 180 км/ч. Голова поворачивается, колонки остаются в машине (12 с, со звуком, лучше в наушниках).</figcaption></figure>
 
@@ -269,7 +269,7 @@ Listener->SetTickGroup(TG_PostUpdateWork);
 - другие версии: стенд собран на Wwise 2023.1, Unity 2022.3 и UE 5.3 под Windows;
 - дифракцию из Spatial Audio. По документации звук с ней всегда считается как `MultiDirections`, что бы вы ни выбрали.
 
-Компоненты для Unity и Unreal, демо-сцена, проект Wwise с готовыми банками и программа для замеров лежат в [архиве](https://boosty.to/silentcorner/posts/fb2460fe-a2ca-473e-bfd0-bb4210d5fd2f?utm_source=article&utm_medium=cta&utm_campaign=wwise-multiposition-car-music&utm_content=footer), как запустить - по шагам в README. А если у вас музыка в движущемся объекте устроена иначе, расскажите в комментариях, интересно сравнить.
+Компоненты для Unity и Unreal, демо-сцена, проект Wwise с готовыми банками и программа для замеров лежат в [архиве](/ru/tools/car-music/), как запустить - по шагам в README. Исходный код открыт на [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), лицензия MIT. А если у вас музыка в движущемся объекте устроена иначе, [напишите мне](/ru/about/), интересно сравнить.
 
 ---
 

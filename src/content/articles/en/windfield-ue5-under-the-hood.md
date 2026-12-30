@@ -132,7 +132,7 @@ No hundreds of per-tree C++ updates on the CPU: foliage bends exactly when the w
 
 All of this physics lives in the open-source **WindField v2.4.3** plugin for Unreal Engine 5.5 (**MIT** license, no Wwise, FMOD or third-party dependencies). If you want to play with the formulas yourself in a browser (von Karman vs LFO, 8 rays with a wall, a Strouhal calculator with ±15% lock-in, Helmholtz resonance and the 2D `MF_WindFront` gust wave), the archive includes an interactive page, `Docs/WindField-Explained.html`. The source archive has all the C++ modules, the MetaSound patch and 48 automation tests, including statistical checks of the Poisson gusts and front widths.
 
-The source code is on [GitHub](https://github.com/momnus/WindField). You can download the `WindField v2.4.3` archives (a ready-to-use Win64 Prebuilt and clean C++ source) for free from the [WindField v2.4.3 release post on Boosty (Silent Corner)](https://boosty.to/silentcorner/posts/8e9b6517-41dc-4687-ac17-7e27f9aee048). My other VST3/CLAP plugins and technical breakdowns are on [Silent Corner](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=windfield-ue5-under-the-hood-en&utm_content=footer).
+The source code is on [GitHub](https://github.com/momnus/WindField). You can download the `WindField v2.4.3` archives (a ready-to-use Win64 Prebuilt and clean C++ source) for free on the [WindField page](/tools/windfield/). My other VST3/CLAP plugins and technical breakdowns are in [Tools](/tools/) and [Articles](/articles/).
 
 ---
 

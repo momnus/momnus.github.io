@@ -12,11 +12,13 @@ export function getStaticPaths() {
 const { lang, tool: x } = Astro.props as { lang: Lang; tool: Tool };
 const t = ui[lang];
 const shot = shotOf(x);
+const mb = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const size = (bytes: number) => `${mb.format(bytes / 1e6)} ${t.tool.mb}`;
 ---
 <Base lang={lang} path={`tools/${x.slug}`} title={`${x.name}: ${x.line[lang]}`} description={x.lead[lang]} accent={x.accent} image={x.clip ? `/media/posters/${x.clip[lang]}.webp` : undefined}>
   <div class="band title tool">
     <div><h1>{x.name}</h1><p class="lead">{x.lead[lang]}</p></div>
-    <p class="acts"><a class="btn solid" href={x.get[lang]}>{x.getLabel[lang]}</a>{x.article && <a class="btn" href={url(lang, `articles/${x.article}`)}>{t.tool.article}</a>}</p>
+    <p class="acts">{x.files.map((f) => <a class="btn solid" href={f.href}>{f.label?.[lang] ?? t.tool.get}, {size(f.bytes)}</a>)}{x.repo && <a class="btn" href={x.repo}>GitHub</a>}{x.article && <a class="btn" href={url(lang, `articles/${x.article}`)}>{t.tool.article}</a>}</p>
   </div>
   {(x.clip || shot) && (
     <div class="band stage">

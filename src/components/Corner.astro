@@ -6,17 +6,19 @@ const { lang } = Astro.props;
 const t = {
   en: {
     label: 'A corner of a room with a sound source and a listener', source: 'Source', listener: 'Listener',
-    move: 'Move the sound source. Drag it or use the arrow keys.', hint: 'Drag the source',
+    move: 'Move the sound source. Drag it or use the arrow keys.',
     rows: ['Direct', 'Left wall', 'Right wall', 'Both walls'], ms: 'ms', db: 'dB',
     treat: 'Put up absorbers', bare: 'Take absorbers down', clap: 'Clap',
-    note: 'Two walls 4 m long, sound slowed down 100 times. Levels are relative to the direct sound.',
+    beat: 'Start the beat', stop: 'Stop the beat',
+    note: "Start the beat and drag the source or any slider: the sound follows at once, headphones help. Times run to the listener's ear, levels are relative to the direct sound. The walls are 4 m long, the picture is slowed down 100 times.",
   },
   ru: {
     label: 'Угол комнаты с источником звука и слушателем', source: 'Источник', listener: 'Слушатель',
-    move: 'Передвинуть источник звука. Тяни мышью или стрелками.', hint: 'Подвигай источник',
+    move: 'Передвинуть источник звука. Тяни мышью или стрелками.',
     rows: ['Прямой', 'Левая стена', 'Правая стена', 'Обе стены'], ms: 'мс', db: 'дБ',
     treat: 'Повесить поглотители', bare: 'Снять поглотители', clap: 'Хлопнуть',
-    note: 'Две стены по 4 м, звук замедлен в 100 раз. Уровни - относительно прямого звука.',
+    beat: 'Включить бит', stop: 'Выключить бит',
+    note: 'Включи бит и тяни источник или ползунки: звук меняется сразу, лучше слушать в наушниках. Время считается до уха слушателя, уровни - относительно прямого звука. Стены по 4 м, картинка замедлена в 100 раз.',
   },
 }[lang];
 
@@ -37,7 +39,7 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
   };
 })));
 ---
-<div class="corner" data-corner data-treat={t.treat} data-bare={t.bare} data-ms={t.ms} data-db={t.db} data-locale={lang}>
+<div class="corner" data-corner data-treat={t.treat} data-bare={t.bare} data-beat={t.beat} data-stop={t.stop} data-ms={t.ms} data-db={t.db} data-locale={lang}>
   <svg viewBox="60 0 520 590" role="group" aria-label={t.label}>
     <defs>
       <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#363d49" /><stop offset="1" stop-color="#171b21" /></linearGradient>
@@ -67,15 +69,16 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
     </g>
   </svg>
   <div class="echo">
-    {t.rows.map((r, i) => (
-      <div class={`row ${i ? 'r' : 'd'}`} data-row>
-        <span>{r}</span><span class="track"><i data-tick></i></span><output data-val></output>
-      </div>
-    ))}
     <div class="acts">
-      <button type="button" data-clap class="solid">{t.clap}</button>
+      <button type="button" data-loop class="solid" aria-pressed="false">{t.beat}</button>
+      <button type="button" data-clap>{t.clap}</button>
       <button type="button" data-toggle aria-pressed="false">{t.treat}</button>
     </div>
+    {t.rows.map((r, i) => (
+      <div class={`row ${i ? 'r' : 'd'}`} data-row>
+        <span>{r}</span><input type="range" min="0" max="25" step="0.1" aria-label={r} data-aim /><output data-val aria-live="off"></output>
+      </div>
+    ))}
     <p>{t.note}</p>
   </div>
 </div>
@@ -87,17 +90,18 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
     const svg = root.querySelector('svg')!;
     const paths = all<SVGPolylineElement>('[data-path]').sort((a, b) => +a.dataset.path! - +b.dataset.path!);
     const pulses = all<SVGCircleElement>('[data-pulse]'), hits = all<SVGCircleElement>('[data-hit]');
-    const rows = all<HTMLElement>('[data-row]'), ticks = all<HTMLElement>('[data-tick]'), vals = all<HTMLElement>('[data-val]');
+    const rows = all<HTMLElement>('[data-row]'), aims = all<HTMLInputElement>('[data-aim]'), vals = all<HTMLElement>('[data-val]');
     const src = root.querySelector<SVGGElement>('[data-source]')!, ear = root.querySelector<SVGGElement>('[data-listener]')!;
     const ring = root.querySelector<SVGCircleElement>('[data-ring]')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!, clap = root.querySelector<HTMLButtonElement>('[data-clap]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!, clap = root.querySelector<HTMLButtonElement>('[data-clap]')!, loop = root.querySelector<HTMLButtonElement>('[data-loop]')!;
 
     type P = [number, number];
-    const C = 343, H = 1.5, SPAN = 30; // speed of sound, ear height in metres, readout width in ms
+    const C = 343, H = 1.5; // speed of sound, ear height in metres
+    const LO = 0.45, HI = 3.7, GAP = 0.499; // where the source may stand, and how close to the listener
     const L: P = [2.7, 1.35], S: P = [1.15, 2.75];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let treated = false;
-    let routes: { pts: P[]; len: number; db: number }[] = [];
+    let routes: { pts: P[]; len: number; db: number; wall: number }[] = []; // wall: level lost in the walls, dB
 
     const px = ([x, y]: P): P => [320 + (x - y) * 60.62, 300 + (x + y) * 35 - H * 70];
     const dist = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -112,7 +116,7 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
       const both = tx < ty ? [onLeft, onRight] : [onRight, onLeft];
       const alpha = treated ? 0.9 : 0.05; // energy absorbed per bounce
       const loss = 10 * Math.log10(1 - alpha), d = dist(S, L);
-      const make = (pts: P[], len: number, bounces: number) => ({ pts, len, db: 20 * Math.log10(d / len) + bounces * loss });
+      const make = (pts: P[], len: number, bounces: number) => ({ pts, len, db: 20 * Math.log10(d / len) + bounces * loss, wall: bounces * loss });
       routes = [
         make([S, L], d, 0),
         make([S, left, L], Math.hypot(sx + lx, sy - ly), 1),
@@ -127,23 +131,53 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
       at(src, S); at(ear, L);
       routes.forEach((r, i) => {
         const shine = Math.max(0.1, 1 + r.db / 26);
-        const late = ((r.len - routes[0].len) / C) * 1000;
+        const ms = (r.len / C) * 1000, db = `${num.format(Object.is(r.db, -0) ? 0 : r.db)} ${root!.dataset.db}`;
         paths[i].setAttribute('points', r.pts.map((p) => px(p).join()).join(' '));
         paths[i].style.opacity = pulses[i].style.opacity = String(shine);
-        ticks[i].style.left = `${Math.min(100, (late / SPAN) * 100)}%`;
-        ticks[i].style.opacity = String(shine);
-        vals[i].textContent = `${num.format(late)} ${root!.dataset.ms}  ${num.format(Object.is(r.db, -0) ? 0 : r.db)} ${root!.dataset.db}`;
+        aims[i].value = String(ms);
+        vals[i].textContent = `${num.format(ms)} ${root!.dataset.ms}  ${db}`;
+        aims[i].setAttribute('aria-valuetext', `${num.format(ms)} ${root!.dataset.ms}, ${db}`);
       });
       [routes[1].pts[1], routes[2].pts[1], routes[3].pts[1], routes[3].pts[2]].forEach((p, i) => at(hits[i], p));
+      room?.move();
     }
 
     function place(x: number, y: number) {
-      const lim = (v: number) => Math.min(3.7, Math.max(0.45, v));
+      const lim = (v: number) => Math.min(HI, Math.max(LO, v));
       const next: P = [lim(x), lim(y)];
-      if (dist(next, L) < 0.5) return;
+      if (dist(next, L) < GAP) return;
       [S[0], S[1]] = next;
       draw();
     }
+
+    // A path is as long as the straight line from the source to the listener mirrored in its walls,
+    // so a slider puts the source on a circle around that mirrored listener.
+    const images: P[] = [L, [-L[0], L[1]], [L[0], -L[1]], [-L[0], -L[1]]];
+    const fits = (q: P) => q.every((v) => v > LO - 1e-9 && v < HI + 1e-9) && dist(q, L) >= GAP;
+    const spots: P[] = [];
+    for (let i = 0; i <= 65; i++) for (let j = 0; j <= 65; j++) { const q: P = [LO + i * 0.05, LO + j * 0.05]; if (fits(q)) spots.push(q); }
+    const ends = images.map((m) => {
+      const byLength = [...spots].sort((a, b) => dist(a, m) - dist(b, m));
+      return [byLength[0], byLength[byLength.length - 1]];
+    });
+    aims.forEach((el, i) => {
+      const [near, far] = ends[i].map((q) => dist(q, images[i]));
+      el.style.setProperty('--lo', String((near / C) * 1000 / +el.max));
+      el.style.setProperty('--hi', String((far / C) * 1000 / +el.max));
+      el.addEventListener('input', () => {
+        const m = images[i], r = Math.min(far, Math.max(near, (+el.value / 1000) * C));
+        const a = Math.atan2(S[1] - m[1], S[0] - m[0]);
+        // The nearest free point of the circle; at the very ends of the range it is a corner of the floor.
+        let to = ends[i][r > (near + far) / 2 ? 1 : 0];
+        for (let k = 0; k <= 720; k++) {
+          const turn = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 360);
+          const q: P = [m[0] + r * Math.cos(a + turn), m[1] + r * Math.sin(a + turn)];
+          if (fits(q)) { to = q; break; }
+        }
+        place(...to);
+      });
+      el.addEventListener('change', again);
+    });
     const drag = (e: PointerEvent) => {
       const m = svg.getScreenCTM();
       if (!m) return;
@@ -152,7 +186,7 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
       place((u + v) / 2, (v - u) / 2);
     };
     src.addEventListener('pointerdown', (e) => { src.setPointerCapture(e.pointerId); src.addEventListener('pointermove', drag); });
-    for (const end of ['pointerup', 'pointercancel'] as const) src.addEventListener(end, () => src.removeEventListener('pointermove', drag));
+    for (const end of ['pointerup', 'pointercancel'] as const) src.addEventListener(end, () => { src.removeEventListener('pointermove', drag); again(); });
     src.addEventListener('keydown', (e) => {
       const step: Record<string, P> = { ArrowLeft: [-0.1, 0.1], ArrowRight: [0.1, -0.1], ArrowUp: [-0.1, -0.1], ArrowDown: [0.1, 0.1] };
       const d = step[e.key];
@@ -164,28 +198,112 @@ const wedges = [0, 1].flatMap((wall) => [0, 1, 2].flatMap((i) => [0, 1, 2].map((
       toggle.setAttribute('aria-pressed', String(treated));
       toggle.textContent = (treated ? root.dataset.bare : root.dataset.treat)!;
       draw();
+      again();
     });
 
-    // One clap: a short noise burst sent through the four computed paths.
-    let ctx: AudioContext | undefined;
-    clap.addEventListener('click', async () => {
-      ctx ??= new AudioContext();
-      await ctx.resume();
-      const n = Math.round(ctx.sampleRate * 0.03), buf = ctx.createBuffer(1, n, ctx.sampleRate), data = buf.getChannelData(0);
-      for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.exp((-i / n) * 9);
-      const node = ctx.createBufferSource(), t0 = ctx.currentTime + 0.03;
-      node.buffer = buf;
-      for (const r of routes) {
-        const from = r.pts[r.pts.length - 2];
-        const delay = new DelayNode(ctx, { delayTime: (r.len - routes[0].len) / C });
-        const gain = new GainNode(ctx, { gain: 0.35 * 10 ** (r.db / 20) });
-        // The listener faces the corner, so left and right follow the x - y axis.
-        const pan = new StereoPannerNode(ctx, { pan: Math.max(-1, Math.min(1, (from[0] - from[1] - (L[0] - L[1])) / (Math.SQRT2 * (dist(from, L) || 1)))) });
-        node.connect(delay).connect(gain).connect(pan).connect(ctx.destination);
-      }
-      node.start(t0);
+    // The sound goes through the same four paths. Every path ends at two ears: each has its own delay, level and
+    // head shadow (spherical head, Brown and Duda 1998). The browser's HRTF panner is not used on purpose:
+    // it stands still in silence, so the first clap after a move would come from the old place.
+    const HEAD = 0.0875; // radius, m
+    let room: ReturnType<typeof build> | undefined, beat: { node: AudioBufferSourceNode; fade: GainNode } | undefined;
+    function build() {
+      const ctx = new AudioContext(), input = new GainNode(ctx), out = new GainNode(ctx, { gain: 0.5 });
+      const ears = new ChannelMergerNode(ctx, { numberOfInputs: 2 });
+      ears.connect(out).connect(ctx.destination);
+      const lines = routes.map(() => [0, 1].map((side) => {
+        const delay = new DelayNode(ctx, { maxDelayTime: 0.05 }), gain = new GainNode(ctx);
+        const shade = new BiquadFilterNode(ctx, { type: 'highshelf', frequency: 1800 });
+        input.connect(delay).connect(gain).connect(shade).connect(ears, 0, side);
+        return { delay, gain, shade };
+      }));
+      const move = (now = false) => routes.forEach((r, i) => {
+        // The path arrives from the source or from its mirror image. The listener faces the corner: right is x - y.
+        const right = ((i & 1 ? -S[0] : S[0]) - L[0] - (i & 2 ? -S[1] : S[1]) + L[1]) / Math.SQRT2 / r.len;
+        lines[i].forEach(({ delay, gain, shade }, side) => {
+          const turn = Math.acos(Math.max(-1, Math.min(1, side ? right : -right))); // angle between the ear and the sound
+          const detour = turn < Math.PI / 2 ? -Math.cos(turn) : turn - Math.PI / 2;
+          const goal: [AudioParam, number][] = [
+            [delay.delayTime, (r.len + HEAD * detour) / C],
+            [gain.gain, (0.5 / r.len) * 10 ** (r.wall / 20)],
+            [shade.gain, 20 * Math.log10(1.05 + 0.95 * Math.cos(1.2 * turn))],
+          ];
+          for (const [param, v] of goal) {
+            if (now) { param.value = v; continue; }
+            // Glide to the new value, then set it outright: in silence Chrome may leave a glide unfinished.
+            const at = ctx.currentTime;
+            param.cancelScheduledValues(at);
+            param.setTargetAtTime(v, at, 0.03);
+            param.setValueAtTime(v, at + 0.25);
+          }
+        });
+      });
+      move(true);
+      return { ctx, input, move };
+    }
+    async function open() {
+      room ??= build();
+      await room.ctx.resume();
+      return room;
+    }
+    const noise = () => Math.random() * 2 - 1;
+
+    async function hit() {
+      const { ctx, input } = await open();
+      const n = Math.round(ctx.sampleRate * 0.03), buffer = ctx.createBuffer(1, n, ctx.sampleRate), data = buffer.getChannelData(0);
+      for (let i = 0; i < n; i++) data[i] = noise() * Math.exp((-i / n) * 9);
+      const node = new AudioBufferSourceNode(ctx, { buffer });
+      node.connect(input);
+      node.start(ctx.currentTime + 0.03);
       fire = performance.now();
+    }
+    /** After the first sound the visitor asked for, every change is clapped again, unless the beat already plays. */
+    function again() { if (room && !beat) hit(); }
+
+    /** One bar at 96 BPM: kick, clap and a steady shaker, whose noise makes the comb of the reflections easy to hear. */
+    function bar(ctx: AudioContext) {
+      const rate = ctx.sampleRate, step = 60 / 96 / 4, n = Math.round(step * 16 * rate);
+      const buffer = ctx.createBuffer(1, n, rate), data = buffer.getChannelData(0);
+      const put = (at: number, len: number, amp: number, voice: (t: number) => number) => {
+        const from = Math.round(at * step * rate);
+        for (let i = 0; i < len * rate; i++) data[(from + i) % n] += amp * voice(i / rate);
+      };
+      const kick = (t: number) => Math.sin(2 * Math.PI * (48 * t + 2.6 * (1 - Math.exp(-28 * t)))) * Math.exp(-13 * t);
+      const snap = (t: number) => noise() * (t < 0.03 ? Math.exp(-(t % 0.01) * 260) : Math.exp(-(t - 0.03) * 30));
+      let last = 0;
+      const shake = (t: number) => { const x = noise(), y = (x - last) / 2; last = x; return y * Math.min(1, t * 200) * Math.exp(-22 * t); };
+      for (const at of [0, 6, 8, 11]) put(at, 0.35, 0.6, kick);
+      for (const at of [4, 12]) put(at, 0.2, 0.4, snap);
+      for (let at = 0; at < 16; at++) put(at, 0.2, at % 4 === 2 ? 0.4 : 0.22, shake);
+      return buffer;
+    }
+    function hush() {
+      if (!room || !beat) return;
+      const { node, fade } = beat, t = room.ctx.currentTime;
+      fade.gain.setTargetAtTime(0, t, 0.03);
+      node.stop(t + 0.25);
+      beat = undefined;
+      label();
+    }
+    const label = () => {
+      loop.setAttribute('aria-pressed', String(!!beat));
+      loop.textContent = (beat ? root.dataset.stop : root.dataset.beat)!;
+    };
+    loop.addEventListener('click', async () => {
+      if (beat) return hush();
+      const { ctx, input } = await open();
+      if (beat) return;
+      document.querySelectorAll<HTMLVideoElement>('video:not(.loop)').forEach((v) => v.pause());
+      const node = new AudioBufferSourceNode(ctx, { buffer: bar(ctx), loop: true }), fade = new GainNode(ctx);
+      node.connect(fade).connect(input);
+      node.start();
+      beat = { node, fade };
+      label();
     });
+    clap.addEventListener('click', hit);
+    // The beat never plays from an unseen place or over a clip.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) hush(); }).observe(root);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+    document.addEventListener('play', (e) => { if (!(e.target as HTMLElement).matches?.('video.loop')) hush(); }, true);
 
     let fire = 0, raf = 0;
     const SLOW = 100, LOOP = 3800;

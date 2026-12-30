@@ -132,4 +132,4 @@ Every preset except `Init` turns on `Safe clip` in `True peak` mode (14 samples 
 
 **Windows 10/11 x64 setup:** copy `SC TRISNAP.vst3` into `%LOCALAPPDATA%\Programs\Common\VST3\` (**no admin rights needed**; create the folder if it does not exist; the fallback with admin rights is `C:\Program Files\Common Files\VST3\`) and restart your DAW. Look for `SC TRISNAP` under vendor `Silent Corner`.
 
-The release archive, source code, and the whole **Silent Corner** line (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) are available on [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-trisnap-en&utm_content=footer).
+Download the plugin on [its page](/tools/trisnap/). The rest of the **Silent Corner** line: [SC LOWCLAMP](/tools/lowclamp/), [SC VOXSLOT](/tools/voxslot/), [SC AEROSTAGE](/tools/aerostage/), [SC ENDRISE](/tools/endrise/), [SC LIVENESS](/tools/liveness/), [SC Tonal Analyzer](/tools/tonal-analyzer/).

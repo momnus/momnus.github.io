@@ -51,6 +51,35 @@ function front(raw, key) {
   return m ? m[1] : null;
 }
 
+// On Boosty the articles send readers to other posts there. On the site the same places lead to the site's own pages.
+const PLUGINS = [['SC LOWCLAMP', 'lowclamp'], ['SC VOXSLOT', 'voxslot'], ['SC AEROSTAGE', 'aerostage'], ['SC TRISNAP', 'trisnap'], ['SC ENDRISE', 'endrise'], ['SC LIVENESS', 'liveness'], ['SC Tonal Analyzer', 'tonal-analyzer']];
+const B = String.raw`\(https://boosty\.to/silentcorner[^)]*\)`;
+function ownLinks(body, lang, tool) {
+  const root = lang === 'ru' ? '/ru' : '', page = `${root}/tools/${tool}/`;
+  const line = PLUGINS.filter(([, slug]) => slug !== tool).map(([name, slug]) => `[${name}](${root}/tools/${slug}/)`).join(', ');
+  const rules = lang === 'ru' ? [
+    [`Релизный архив(?:, исходники)? и вся линейка \\*\\*Silent Corner\\*\\* \\([^)]*\\) доступны на \\[Boosty\\]${B}\\.`, `Скачать плагин можно на [его странице](${page}). Остальная линейка **Silent Corner**: ${line}.`],
+    [`в архиве к \\[посту на Boosty\\]${B}`, `в [архиве](${page})`],
+    [`приложен к \\[посту на Boosty\\]${B}\\. Там же лежат остальные мои инструменты, включая`, `лежит на [странице примеров](${page}). Рядом остальные мои [инструменты](${root}/tools/), включая`],
+    [`в \\[посте релиза на Boosty \\(Silent Corner\\)\\]${B}`, `на [странице WindField](${page})`],
+    [`технические разборы я выкладываю на \\[Silent Corner\\]${B}`, `технические разборы лежат в разделах [Инструменты](${root}/tools/) и [Статьи](${root}/articles/)`],
+    [`\\[архиве\\]${B}`, `[архиве](${page})`],
+    ['расскажите в комментариях, интересно сравнить', `[напишите мне](${root}/about/), интересно сравнить`],
+  ] : [
+    [`The release archive(?:, source code,)? and the whole \\*\\*Silent Corner\\*\\* line \\([^)]*\\) are available on \\[Boosty\\]${B}\\.`, `Download the plugin on [its page](${page}). The rest of the **Silent Corner** line: ${line}.`],
+    [`in the archive attached to the \\[Boosty post\\]${B}`, `in the [archive](${page})`],
+    [`is attached to the \\[Boosty post\\]${B}\\. The rest of my tools live there too, including`, `is on the [examples page](${page}). The rest of my [tools](${root}/tools/) are next to it, including`],
+    [`from the \\[WindField v[\\d.]+ release post on Boosty \\(Silent Corner\\)\\]${B}`, `on the [WindField page](${page})`],
+    [`technical breakdowns are on \\[Silent Corner\\]${B}`, `technical breakdowns are in [Tools](${root}/tools/) and [Articles](${root}/articles/)`],
+    [`\\[archive\\]${B}`, `[archive](${page})`],
+    ['tell me in the comments, I would love', `[write to me](${root}/about/), I would love`],
+  ];
+  for (const [from, to] of rules) body = body.replace(new RegExp(from, 'g'), to);
+  const left = body.match(/.{0,80}boosty.{0,60}/i);
+  if (left) throw new Error(`${lang}/${tool}: a Boosty link is left, add a rule for it: ${left[0]}`);
+  return body;
+}
+
 function convert(text) {
   text = text.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
   const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
@@ -101,7 +130,7 @@ await pool(jobs, 6, async ([slug, lang, file, [date, updated, topic, tool]]) => 
   if (!title || !description) throw new Error(`${file}: no title or description`);
   const head = { title, description, lang, slug, date, ...(updated && { updated }), topic, tool };
   const yaml = Object.entries(head).map(([k, v]) => `${k === 'slug' ? 'key' : k}: ${JSON.stringify(v)}`).join('\n');
-  await writeFile(path.join(OUT, lang, `${slug}.md`), `---\n${yaml}\n---\n\n${body}`);
+  await writeFile(path.join(OUT, lang, `${slug}.md`), `---\n${yaml}\n---\n\n${ownLinks(body, lang, tool)}`);
 });
 await Promise.all([...images].map((f) => copyFile(`${SRC}/published/images/${f}`, path.join(IMG, f))));
 console.log(`articles: ${jobs.length}, images: ${images.size}, clips: ${clips.size}, loops: ${loops.size}`);

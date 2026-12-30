@@ -150,4 +150,4 @@ tool: "liveness"
 - **Ableton Live, Cubase, Nuendo** - не поддерживается: VST3-сборка там аудиоэффект, она встаёт после инструмента и MIDI в него не передаёт;
 - **FL Studio, Studio One** - не проверено.
 
-Релизный архив и вся линейка **Silent Corner** (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) доступны на [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-liveness-ru&utm_content=footer).
+Скачать плагин можно на [его странице](/ru/tools/liveness/). Остальная линейка **Silent Corner**: [SC LOWCLAMP](/ru/tools/lowclamp/), [SC VOXSLOT](/ru/tools/voxslot/), [SC AEROSTAGE](/ru/tools/aerostage/), [SC TRISNAP](/ru/tools/trisnap/), [SC ENDRISE](/ru/tools/endrise/), [SC Tonal Analyzer](/ru/tools/tonal-analyzer/).

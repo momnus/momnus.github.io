@@ -136,4 +136,4 @@ DSP-ядро `AeroStageDSP` написано на чистом C++20 без за
 
 **Установка на Windows 10/11 x64:** скопируйте папку `SC AEROSTAGE.vst3` в `%LOCALAPPDATA%\Programs\Common\VST3\` (**права администратора не нужны**; если папки нет - создайте её; запасной путь с правами администратора - `C:\Program Files\Common Files\VST3\`) и перезапустите DAW. В списке плагинов ищите `SC AEROSTAGE` (производитель `Silent Corner`).
 
-Релизный архив, исходники и вся линейка **Silent Corner** (`SC LOWCLAMP`, `SC VOXSLOT`, `SC AEROSTAGE`, `SC TRISNAP`, `SC ENDRISE`, `SC LIVENESS`, `SC Tonal Analyzer`) доступны на [Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=sc-aerostage-ru&utm_content=footer).
+Скачать плагин можно на [его странице](/ru/tools/aerostage/). Остальная линейка **Silent Corner**: [SC LOWCLAMP](/ru/tools/lowclamp/), [SC VOXSLOT](/ru/tools/voxslot/), [SC TRISNAP](/ru/tools/trisnap/), [SC ENDRISE](/ru/tools/endrise/), [SC LIVENESS](/ru/tools/liveness/), [SC Tonal Analyzer](/ru/tools/tonal-analyzer/).

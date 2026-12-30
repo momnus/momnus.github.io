@@ -132,7 +132,7 @@ Gust  = Amplitude * Along * Lat
 
 Вся эта физика живёт в открытом плагине **WindField v2.4.3** под Unreal Engine 5.5 (лицензия **MIT**, без Wwise, FMOD и сторонних зависимостей). Если хотите покрутить формулы руками в браузере (фон Карман против LFO, 8 лучей со стеной, калькулятор Струхаля и lock-in ±15%, резонанс Гельмгольца и 2D-волна порыва `MF_WindFront`), внутри архива лежит интерактивная страница `Docs/WindField-Explained.html`. В архиве с исходниками - все C++-модули, MetaSound-патч и 48 автотестов, включая статистическую проверку пуассоновских порывов и ширины фронтов.
 
-Исходный код открыт на [GitHub](https://github.com/momnus/WindField). Архивы `WindField v2.4.3` (готовый Prebuilt под Win64 и чистые исходники C++) можно скачать бесплатно в [посте релиза на Boosty (Silent Corner)](https://boosty.to/silentcorner/posts/2de932a2-cdb8-46ad-9e81-1e8aa0655455), а остальные плагины VST3/CLAP и технические разборы я выкладываю на [Silent Corner](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=windfield-ue5-under-the-hood&utm_content=footer).
+Исходный код открыт на [GitHub](https://github.com/momnus/WindField). Архивы `WindField v2.4.3` (готовый Prebuilt под Win64 и чистые исходники C++) можно скачать бесплатно на [странице WindField](/ru/tools/windfield/), а остальные плагины VST3/CLAP и технические разборы лежат в разделах [Инструменты](/ru/tools/) и [Статьи](/ru/articles/).
 
 ---
 

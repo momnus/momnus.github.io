@@ -1,7 +1,10 @@
 import type { Lang } from './site';
 
 type T = Record<Lang, string>;
-const post = (id: string) => `https://boosty.to/silentcorner/posts/${id}`;
+// Archives live in the releases of the site repository: they do not count towards the 1 GB limit of the site itself.
+const RELEASES = 'https://github.com/momnus/momnus.github.io/releases/download';
+export interface File { href: string; bytes: number; label?: T }
+const file = (tag: string, name: string, bytes: number, label?: T): File => ({ href: `${RELEASES}/${tag}/${name}`, bytes, label });
 
 export interface Tool {
   slug: string;
@@ -19,11 +22,11 @@ export interface Tool {
   clipNote?: T;
   image?: string;
   article?: string;
-  get: T;
-  getLabel: T;
+  files: File[];
+  /** Open source repository. */
+  repo?: string;
 }
 
-const download: T = { en: 'Download on Boosty', ru: 'Скачать на Boosty' };
 const vst = (formats: string, latency?: T): Tool['specs'] => ({
   en: [['Formats', formats], ['System', 'Windows, 64-bit'], ...(latency ? [['Latency', latency.en] as [string, string]] : []), ['Price', 'Free']],
   ru: [['Форматы', formats], ['Система', 'Windows, 64 бита'], ...(latency ? [['Задержка', latency.ru] as [string, string]] : []), ['Цена', 'Бесплатно']],
@@ -35,110 +38,7 @@ const beforeAfter: T = {
 
 export const tools: Tool[] = [
   {
-    slug: 'voxslot', name: 'SC VOXSLOT', group: 'plugin', accent: '#a78bfa', version: '1.1.0',
-    line: { en: 'Makes room for the vocal and removes resonant ringing', ru: 'Освобождает место для вокала и убирает резонансный звон' },
-    lead: {
-      en: 'Four mid-range cleanup jobs in one plugin: a group strip, an automatic resonance suppressor, a dynamic dip under the vocal and a 16-band spectral carver.',
-      ru: 'Четыре задачи по очистке середины в одном плагине: шинная полоса, автоматическое подавление звона, динамический вырез под вокал и 16-полосный спектральный карвер.',
-    },
-    facts: {
-      en: ['Finds ringing resonances by itself and holds them down', 'Dips the mix only while the vocal sounds', 'Carves by 16 bands, only where the parts overlap'],
-      ru: ['Сам находит звенящие резонансы и придерживает их', 'Прижимает микс только пока звучит вокал', 'Вырезает по 16 полосам и только там, где партии пересекаются'],
-    },
-    specs: vst('VST3, CLAP'), clip: { en: 'sc-voxslot-1.1.0-en', ru: 'sc-voxslot-1.1.0' }, clipNote: beforeAfter,
-    image: 'mix-unmask-dering-ui.png', article: 'sc-voxslot',
-    get: { en: post('e115b1cf-ddc1-4b60-8430-0a2d1380d74b'), ru: post('3b0340e2-f257-4c4f-bd58-bbfacaca525d') }, getLabel: download,
-  },
-  {
-    slug: 'lowclamp', name: 'SC LOWCLAMP', group: 'plugin', accent: '#f2a541', version: '1.1.0',
-    line: { en: 'The whole low end, kick and bass, in one strip', ru: 'Весь низ, бас и бочка, в одной полосе' },
-    lead: {
-      en: 'Five low-end tools in one strip: a 24 dB/oct high-pass, mono lows in M/S, parallel bass harmonics, ducking from the kick and a clipper with a true-peak ceiling.',
-      ru: 'Пять инструментов для низа в одной полосе: срез инфраниза 24 дБ/окт, низ в моно, параллельные гармоники баса, дак от бочки и клиппер с потолком по true peak.',
-    },
-    facts: {
-      en: ['Bass stays audible on a phone thanks to added harmonics', 'The kick pushes the bass down and lets it back', 'The clipper holds a true-peak ceiling'],
-      ru: ['Бас слышно и на телефоне за счёт добавленных гармоник', 'Бочка прижимает бас и отпускает его обратно', 'Клиппер держит потолок по true peak'],
-    },
-    specs: vst('VST3, CLAP'), clip: { en: 'sc-lowclamp-1.1.0-en', ru: 'sc-lowclamp-1.1.0' }, clipNote: beforeAfter,
-    image: 'low-end-punch-strip-ui.png', article: 'sc-lowclamp',
-    get: { en: post('4a5de719-3b9e-467d-9512-c2e1ca2c1de8'), ru: post('4ac69055-55c7-44ca-a228-912b26230496') }, getLabel: download,
-  },
-  {
-    slug: 'aerostage', name: 'SC AEROSTAGE', group: 'plugin', accent: '#5eb8f0', version: '1.1.0',
-    line: { en: 'Puts dry close-mic stems on a concert stage', ru: 'Ставит близко записанные партии на концертную сцену' },
-    lead: {
-      en: 'Takes the boxiness out around 320 Hz, adds air at 10 kHz and places the source in depth with early reflections. A top view of the stage shows where it landed, measured from the output.',
-      ru: 'Убирает муть около 320 Гц, добавляет воздух на 10 кГц и отодвигает источник вглубь ранними отражениями. Вид сцены сверху показывает, где он оказался, по замеру выхода.',
-    },
-    facts: {
-      en: ['Depth, pan and width with a mono-safe low end', 'Reflection timing is the same from 44.1 to 192 kHz', 'Glue rounds peaks and never adds level'],
-      ru: ['Глубина, панорама и ширина, низ остаётся в моно', 'Времена отражений одинаковы от 44,1 до 192 кГц', 'Склейка скругляет пики и не поднимает уровень'],
-    },
-    specs: vst('VST3, CLAP, Standalone', { en: '0 samples', ru: '0 сэмплов' }), clip: { en: 'sc-aerostage-1.1.0-en', ru: 'sc-aerostage-1.1.0' }, clipNote: beforeAfter,
-    image: 'sc-aerostage-ui.png', article: 'sc-aerostage',
-    get: { en: post('901a68fe-d6f1-4203-b106-debab0190fb3'), ru: post('2b200551-50af-46f9-82f3-f6089db8a229') }, getLabel: download,
-  },
-  {
-    slug: 'trisnap', name: 'SC TRISNAP', group: 'plugin', accent: '#f7846b', version: '1.1.0',
-    line: { en: 'Three-band transient shaper: snap without harsh cymbals', ru: 'Трёхполосный транзиент-шейпер: атака без резких тарелок' },
-    lead: {
-      en: 'Attack and sustain separately for lows, mids and highs. The 24 dB/oct crossover sums flat, so the mix knob leaves no notches at the split points.',
-      ru: 'Атака и сустейн отдельно для низа, середины и верха. Кроссовер 24 дБ/окт складывается ровно, поэтому ручка Mix не оставляет провалов на частотах раздела.',
-    },
-    facts: {
-      en: ['Solo for each band', 'Gain Match for a fair A/B', 'Safe Clip with a ceiling in dBTP'],
-      ru: ['Соло на каждую полосу', 'Gain Match для честного A/B', 'Safe Clip с потолком в dBTP'],
-    },
-    specs: vst('VST3, CLAP'), clip: { en: 'sc-trisnap-1.1.0-en', ru: 'sc-trisnap-1.1.0' }, clipNote: beforeAfter,
-    image: 'sc-trisnap-ui.png', article: 'sc-trisnap',
-    get: { en: post('ac1c230a-8161-4937-8c3b-f29f0965ff40'), ru: post('437262cd-03c5-43de-9530-12e0653740f3') }, getLabel: download,
-  },
-  {
-    slug: 'endrise', name: 'SC ENDRISE', group: 'plugin', accent: '#e57cc8', version: '1.1.0',
-    line: { en: 'A riser that never stops rising (Shepard-Risset)', ru: 'Райзер, который растёт бесконечно (Шепард-Риссе)' },
-    lead: {
-      en: 'Ten voices an octave apart climb in a circle, so the pitch seems to rise forever. Locks to bars, starts from the transport or MIDI.',
-      ru: 'Десять голосов через октаву поднимаются по кругу, и кажется, что высота растёт без конца. Привязан к тактам, запускается от транспорта или MIDI.',
-    },
-    facts: {
-      en: ['Loudness varies by 0.03 dB per cycle', 'Seamless noise wash on top of the tone', 'Add mode over a bus, 7 presets'],
-      ru: ['Громкость на витке гуляет на 0,03 дБ', 'Непрерывный шумовой слой поверх тона', 'Режим Add поверх шины, 7 пресетов'],
-    },
-    specs: vst('VST3, CLAP'), clip: { en: 'sc-endrise-1.1.0-en', ru: 'sc-endrise-1.1.0' }, clipNote: beforeAfter,
-    image: 'sc-endrise-ui.png', article: 'sc-endrise',
-    get: { en: post('1f302cd6-a882-496e-99d1-7ba45b8431a3'), ru: post('39969a1d-5f41-4cfe-994c-82fb8a4c30bd') }, getLabel: download,
-  },
-  {
-    slug: 'tonal-analyzer', name: 'SC Tonal Analyzer', group: 'plugin', accent: '#4fd1c5', version: '1.1.0',
-    line: { en: 'Shows which tracks clash and why', ru: 'Показывает, какие дорожки спорят и почему' },
-    lead: {
-      en: 'Put it last in the chain on two or more tracks. The copies find each other without sidechain routing and show which pair of partials is beating.',
-      ru: 'Ставится последним в цепочке на две дорожки и больше. Копии сами находят друг друга, без сайдчейна, и показывают, какая пара обертонов бьётся.',
-    },
-    facts: {
-      en: ['Track names come from the host', 'Tells a real clash from a clean fifth or octave', 'Leaves the sound untouched'],
-      ru: ['Имена дорожек берёт из хоста', 'Отличает настоящий конфликт от чистой квинты или октавы', 'Звук не меняет'],
-    },
-    specs: vst('VST3', { en: '0 samples', ru: '0 сэмплов' }), clip: { en: 'sc-tonal-analyzer-1.1.0-en', ru: 'sc-tonal-analyzer-1.1.0' }, image: 'sc-tonal-analyzer-ui.png',
-    get: { en: post('ccdd3b85-a62d-4b81-a9a3-acac4c18d899'), ru: post('69e73f8b-3d25-4b3a-8b16-55e3b7f442a8') }, getLabel: download,
-  },
-  {
-    slug: 'liveness', name: 'SC LIVENESS', group: 'plugin', accent: '#6fd39a', version: '1.1.0',
-    line: { en: 'Makes MIDI parts feel played', ru: 'Оживляет MIDI-партии' },
-    lead: {
-      en: 'Smooth micro-timing linked to dynamics, chord strum and a breathing CC1/CC11. The result is the same on every playback until you ask for a variation.',
-      ru: 'Плавный микротайминг, связанный с динамикой, арпеджиато аккордов и живой CC1/CC11. Результат одинаков при каждом воспроизведении, пока не попросишь вариацию.',
-    },
-    facts: {
-      en: ['Works in phrases, not note by note', 'Guard against accidental portamento in SWAM', '11 presets'],
-      ru: ['Работает фразами, а не отдельными нотами', 'Защита от случайного портаменто в SWAM', '11 пресетов'],
-    },
-    specs: vst('VST3, CLAP, Standalone'), image: 'sc-liveness-ui.png', article: 'sc-liveness',
-    get: { en: post('37dbde2f-6730-4869-9b89-943396c66bd0'), ru: post('51490d6a-5046-4cbd-bb8a-f653b517465a') }, getLabel: download,
-  },
-  {
-    slug: 'windfield', name: 'WindField', group: 'engine', accent: '#6cc2b4', version: '2.4.2',
+    slug: 'windfield', name: 'WindField', group: 'engine', accent: '#6cc2b4', version: '2.4.3',
     line: { en: 'Wind for Unreal Engine 5 that hears walls, windows and rooms', ru: 'Ветер для Unreal Engine 5, который слышит стены, окна и комнаты' },
     lead: {
       en: 'One wind for sound, foliage and Niagara. The listener casts rays around itself, so the wind changes by the wall, in the alley and behind the window without trigger boxes.',
@@ -153,7 +53,11 @@ export const tools: Tool[] = [
       ru: [['Движок', 'Unreal Engine 5.5'], ['Система', 'Windows, 64 бита'], ['Исходники', 'В комплекте'], ['Цена', 'Бесплатно']],
     },
     clip: { en: 'windfield-gust-en', ru: 'windfield-gust' }, article: 'windfield-ue5-geometry-wind',
-    get: { en: post('8e9b6517-41dc-4687-ac17-7e27f9aee048'), ru: post('2de932a2-cdb8-46ad-9e81-1e8aa0655455') }, getLabel: download,
+    files: [
+      file('windfield-2.4.3', 'WindField-v2.4.3-UE5.5-Win64-Prebuilt.zip', 4465807, { en: 'Plugin for UE 5.5', ru: 'Плагин для UE 5.5' }),
+      file('windfield-2.4.3', 'WindField-v2.4.3-Source.zip', 3550538, { en: 'Source code', ru: 'Исходники' }),
+    ],
+    repo: 'https://github.com/momnus/WindField',
   },
   {
     slug: 'car-music', name: 'Wwise Car Music', group: 'engine', accent: '#f2a541',
@@ -171,7 +75,8 @@ export const tools: Tool[] = [
       ru: [['Проверено', 'Wwise 2023.1, Unity 2022.3, UE 5.3'], ['Система', 'Windows'], ['Цена', 'Бесплатно']],
     },
     clip: { en: '03-driver-view-en', ru: '03-driver-view' }, article: 'wwise-multiposition-car-music',
-    get: { en: post('a0ef74a7-4020-4352-9bfe-3ff26ce406fe'), ru: post('fb2460fe-a2ca-473e-bfd0-bb4210d5fd2f') }, getLabel: download,
+    files: [file('car-music-2026-12-30', 'SC-Wwise-CarMusic.zip', 65470412)],
+    repo: 'https://github.com/momnus/WwiseDynamicMultiPosition',
   },
   {
     slug: 'fmod-user-properties', name: 'FMOD User Properties', group: 'engine', accent: '#5eb8f0',
@@ -189,8 +94,115 @@ export const tools: Tool[] = [
       ru: [['Для', 'Unity, Unreal Engine, FMOD Studio'], ['Цена', 'Бесплатно, открытый код']],
     },
     image: 'fmod-user-properties-studio-panel.png', article: 'fmod-user-properties',
-    get: { en: 'https://github.com/momnus/FmodUserProperties', ru: 'https://github.com/momnus/FmodUserProperties' },
-    getLabel: { en: 'Open on GitHub', ru: 'Открыть на GitHub' },
+    files: [
+      file('fmod-user-properties-2026-12-29', 'FMOD-UserProperties-Unity.zip', 272552, { en: 'For Unity', ru: 'Для Unity' }),
+      file('fmod-user-properties-2026-12-29', 'FMOD-UserProperties-Unreal.zip', 251807, { en: 'For Unreal', ru: 'Для Unreal' }),
+      file('fmod-user-properties-2026-12-29', 'FMOD-UserProperties-StudioProject.zip', 3997759, { en: 'FMOD Studio project', ru: 'Проект FMOD Studio' }),
+    ],
+    repo: 'https://github.com/momnus/FmodUserProperties',
+  },
+  {
+    slug: 'voxslot', name: 'SC VOXSLOT', group: 'plugin', accent: '#a78bfa', version: '1.1.0',
+    line: { en: 'Makes room for the vocal and removes resonant ringing', ru: 'Освобождает место для вокала и убирает резонансный звон' },
+    lead: {
+      en: 'Four mid-range cleanup jobs in one plugin: a group strip, an automatic resonance suppressor, a dynamic dip under the vocal and a 16-band spectral carver.',
+      ru: 'Четыре задачи по очистке середины в одном плагине: шинная полоса, автоматическое подавление звона, динамический вырез под вокал и 16-полосный спектральный карвер.',
+    },
+    facts: {
+      en: ['Finds ringing resonances by itself and holds them down', 'Dips the mix only while the vocal sounds', 'Carves by 16 bands, only where the parts overlap'],
+      ru: ['Сам находит звенящие резонансы и придерживает их', 'Прижимает микс только пока звучит вокал', 'Вырезает по 16 полосам и только там, где партии пересекаются'],
+    },
+    specs: vst('VST3, CLAP'), clip: { en: 'sc-voxslot-1.1.0-en', ru: 'sc-voxslot-1.1.0' }, clipNote: beforeAfter,
+    image: 'mix-unmask-dering-ui.png', article: 'sc-voxslot',
+    files: [file('voxslot-1.1.0', 'SC-VOXSLOT-v1.1.0-Win64.zip', 9362520)],
+  },
+  {
+    slug: 'lowclamp', name: 'SC LOWCLAMP', group: 'plugin', accent: '#f2a541', version: '1.1.0',
+    line: { en: 'The whole low end, kick and bass, in one strip', ru: 'Весь низ, бас и бочка, в одной полосе' },
+    lead: {
+      en: 'Five low-end tools in one strip: a 24 dB/oct high-pass, mono lows in M/S, parallel bass harmonics, ducking from the kick and a clipper with a true-peak ceiling.',
+      ru: 'Пять инструментов для низа в одной полосе: срез инфраниза 24 дБ/окт, низ в моно, параллельные гармоники баса, дак от бочки и клиппер с потолком по true peak.',
+    },
+    facts: {
+      en: ['Bass stays audible on a phone thanks to added harmonics', 'The kick pushes the bass down and lets it back', 'The clipper holds a true-peak ceiling'],
+      ru: ['Бас слышно и на телефоне за счёт добавленных гармоник', 'Бочка прижимает бас и отпускает его обратно', 'Клиппер держит потолок по true peak'],
+    },
+    specs: vst('VST3, CLAP'), clip: { en: 'sc-lowclamp-1.1.0-en', ru: 'sc-lowclamp-1.1.0' }, clipNote: beforeAfter,
+    image: 'low-end-punch-strip-ui.png', article: 'sc-lowclamp',
+    files: [file('lowclamp-1.1.0', 'SC-LOWCLAMP-v1.1.0-Win64.zip', 9357389)],
+  },
+  {
+    slug: 'aerostage', name: 'SC AEROSTAGE', group: 'plugin', accent: '#5eb8f0', version: '1.1.0',
+    line: { en: 'Puts dry close-mic stems on a concert stage', ru: 'Ставит близко записанные партии на концертную сцену' },
+    lead: {
+      en: 'Takes the boxiness out around 320 Hz, adds air at 10 kHz and places the source in depth with early reflections. A top view of the stage shows where it landed, measured from the output.',
+      ru: 'Убирает муть около 320 Гц, добавляет воздух на 10 кГц и отодвигает источник вглубь ранними отражениями. Вид сцены сверху показывает, где он оказался, по замеру выхода.',
+    },
+    facts: {
+      en: ['Depth, pan and width with a mono-safe low end', 'Reflection timing is the same from 44.1 to 192 kHz', 'Glue rounds peaks and never adds level'],
+      ru: ['Глубина, панорама и ширина, низ остаётся в моно', 'Времена отражений одинаковы от 44,1 до 192 кГц', 'Склейка скругляет пики и не поднимает уровень'],
+    },
+    specs: vst('VST3, CLAP, Standalone', { en: '0 samples', ru: '0 сэмплов' }), clip: { en: 'sc-aerostage-1.1.0-en', ru: 'sc-aerostage-1.1.0' }, clipNote: beforeAfter,
+    image: 'sc-aerostage-ui.png', article: 'sc-aerostage',
+    files: [file('aerostage-1.1.0', 'SC-AEROSTAGE-v1.1.0-Win64.zip', 8414237)],
+  },
+  {
+    slug: 'trisnap', name: 'SC TRISNAP', group: 'plugin', accent: '#f7846b', version: '1.1.0',
+    line: { en: 'Three-band transient shaper: snap without harsh cymbals', ru: 'Трёхполосный транзиент-шейпер: атака без резких тарелок' },
+    lead: {
+      en: 'Attack and sustain separately for lows, mids and highs. The 24 dB/oct crossover sums flat, so the mix knob leaves no notches at the split points.',
+      ru: 'Атака и сустейн отдельно для низа, середины и верха. Кроссовер 24 дБ/окт складывается ровно, поэтому ручка Mix не оставляет провалов на частотах раздела.',
+    },
+    facts: {
+      en: ['Solo for each band', 'Gain Match for a fair A/B', 'Safe Clip with a ceiling in dBTP'],
+      ru: ['Соло на каждую полосу', 'Gain Match для честного A/B', 'Safe Clip с потолком в dBTP'],
+    },
+    specs: vst('VST3, CLAP'), clip: { en: 'sc-trisnap-1.1.0-en', ru: 'sc-trisnap-1.1.0' }, clipNote: beforeAfter,
+    image: 'sc-trisnap-ui.png', article: 'sc-trisnap',
+    files: [file('trisnap-1.1.0', 'SC-TRISNAP-v1.1.0-Win64.zip', 8441701)],
+  },
+  {
+    slug: 'endrise', name: 'SC ENDRISE', group: 'plugin', accent: '#e57cc8', version: '1.1.0',
+    line: { en: 'A riser that never stops rising (Shepard-Risset)', ru: 'Райзер, который растёт бесконечно (Шепард-Риссе)' },
+    lead: {
+      en: 'Ten voices an octave apart climb in a circle, so the pitch seems to rise forever. Locks to bars, starts from the transport or MIDI.',
+      ru: 'Десять голосов через октаву поднимаются по кругу, и кажется, что высота растёт без конца. Привязан к тактам, запускается от транспорта или MIDI.',
+    },
+    facts: {
+      en: ['Loudness varies by 0.03 dB per cycle', 'Seamless noise wash on top of the tone', 'Add mode over a bus, 7 presets'],
+      ru: ['Громкость на витке гуляет на 0,03 дБ', 'Непрерывный шумовой слой поверх тона', 'Режим Add поверх шины, 7 пресетов'],
+    },
+    specs: vst('VST3, CLAP'), clip: { en: 'sc-endrise-1.1.0-en', ru: 'sc-endrise-1.1.0' }, clipNote: beforeAfter,
+    image: 'sc-endrise-ui.png', article: 'sc-endrise',
+    files: [file('endrise-1.1.0', 'SC-ENDRISE-v1.1.0-Win64.zip', 8424947)],
+  },
+  {
+    slug: 'tonal-analyzer', name: 'SC Tonal Analyzer', group: 'plugin', accent: '#4fd1c5', version: '1.1.0',
+    line: { en: 'Shows which tracks clash and why', ru: 'Показывает, какие дорожки спорят и почему' },
+    lead: {
+      en: 'Put it last in the chain on two or more tracks. The copies find each other without sidechain routing and show which pair of partials is beating.',
+      ru: 'Ставится последним в цепочке на две дорожки и больше. Копии сами находят друг друга, без сайдчейна, и показывают, какая пара обертонов бьётся.',
+    },
+    facts: {
+      en: ['Track names come from the host', 'Tells a real clash from a clean fifth or octave', 'Leaves the sound untouched'],
+      ru: ['Имена дорожек берёт из хоста', 'Отличает настоящий конфликт от чистой квинты или октавы', 'Звук не меняет'],
+    },
+    specs: vst('VST3', { en: '0 samples', ru: '0 сэмплов' }), clip: { en: 'sc-tonal-analyzer-1.1.0-en', ru: 'sc-tonal-analyzer-1.1.0' }, image: 'sc-tonal-analyzer-ui.png',
+    files: [file('tonal-analyzer-1.1.0', 'SC-Tonal-Analyzer-v1.1.0-Win64.zip', 6111407)],
+  },
+  {
+    slug: 'liveness', name: 'SC LIVENESS', group: 'plugin', accent: '#6fd39a', version: '1.1.0',
+    line: { en: 'Makes MIDI parts feel played', ru: 'Оживляет MIDI-партии' },
+    lead: {
+      en: 'Smooth micro-timing linked to dynamics, chord strum and a breathing CC1/CC11. The result is the same on every playback until you ask for a variation.',
+      ru: 'Плавный микротайминг, связанный с динамикой, арпеджиато аккордов и живой CC1/CC11. Результат одинаков при каждом воспроизведении, пока не попросишь вариацию.',
+    },
+    facts: {
+      en: ['Works in phrases, not note by note', 'Guard against accidental portamento in SWAM', '11 presets'],
+      ru: ['Работает фразами, а не отдельными нотами', 'Защита от случайного портаменто в SWAM', '11 пресетов'],
+    },
+    specs: vst('VST3, CLAP, Standalone'), image: 'sc-liveness-ui.png', article: 'sc-liveness',
+    files: [file('liveness-1.1.0', 'SC-LIVENESS-v1.1.0-Win64.zip', 8531773)],
   },
 ];
 

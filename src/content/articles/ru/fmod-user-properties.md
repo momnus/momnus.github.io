@@ -18,7 +18,7 @@ tool: "fmod-user-properties"
 
 Самый простой вариант, который приходит в голову - хранить такие числа и строки прямо на ивенте. В FMOD Studio для этого есть **User Properties**: свойства задаются в редакторе, попадают в банк и читаются из игры одним вызовом. Фича маленькая, в мануале ей отведено полстраницы, и мимо неё легко пройти. Ниже показываю, как свойства завести, как прочитать в Unity и Unreal Engine, что на них вешают в реальных проектах и где они подводят.
 
-Чтобы не пересказывать документацию, я собрал стенд: проект FMOD Studio 2.03.09 с девятью ивентами, демо-сцену в Unity 6 и проект на UE 5.5. Кадры и цифры в статье оттуда, а сам стенд целиком лежит в архиве к [посту на Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=fmod-user-properties-unity-ue&utm_content=intro): можно открыть и покрутить. По дороге стенд пару раз поймал на ошибках меня самого, про это тоже расскажу.
+Чтобы не пересказывать документацию, я собрал стенд: проект FMOD Studio 2.03.09 с девятью ивентами, демо-сцену в Unity 6 и проект на UE 5.5. Кадры и цифры в статье оттуда, а сам стенд целиком лежит в [архиве](/ru/tools/fmod-user-properties/): можно открыть и покрутить. По дороге стенд пару раз поймал на ошибках меня самого, про это тоже расскажу.
 
 ---
 
@@ -629,4 +629,4 @@ Sync Derived User Properties: 0 change(s)
 - [Свойства вложенных ивентов](https://qa.fmod.com/t/user-properties-for-referenced-nested-events/22370)
 - [Подходы к локализации](https://qa.fmod.com/t/localization-approaches/24555)
 
-Архив с кодом и демо-проектом приложен к [посту на Boosty](https://boosty.to/silentcorner?utm_source=article&utm_medium=cta&utm_campaign=fmod-user-properties-unity-ue&utm_content=footer). Там же лежат остальные мои инструменты, включая плагин ветра, о котором шла речь выше: [что он умеет](/ru/articles/windfield-ue5-geometry-wind/) и [как устроен внутри](/ru/articles/windfield-ue5-under-the-hood/).
+Архив с кодом и демо-проектом лежит на [странице примеров](/ru/tools/fmod-user-properties/). Рядом остальные мои [инструменты](/ru/tools/), включая плагин ветра, о котором шла речь выше: [что он умеет](/ru/articles/windfield-ue5-geometry-wind/) и [как устроен внутри](/ru/articles/windfield-ue5-under-the-hood/).

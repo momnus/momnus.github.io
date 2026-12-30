@@ -65,15 +65,22 @@ a:hover { text-decoration-color: var(--a); text-decoration-thickness: 2px; }
 [data-source]:focus, [data-source]:focus-visible { outline: none; } [data-source]:focus-visible .grab { stroke: var(--amber); stroke-width: 2; }
 .corner text { fill: var(--ink); font-size: 16px; text-anchor: middle; paint-order: stroke; stroke: #14181d; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
 [data-source] text { transform: translateY(-14px); }
-.echo { display: grid; gap: 5px; font-size: 15px; }
+.echo { display: grid; gap: 2px; font-size: 15px; }
 .row { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 9.6em; gap: 14px; align-items: center; color: var(--soft); }
 .row output { text-align: right; font-variant-numeric: tabular-nums; white-space: pre; }
-.track { height: 16px; margin-right: 4px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
-.track i { position: relative; display: block; width: 4px; height: 16px; border-radius: 2px; background: var(--teal); }
-.row.d .track i { background: var(--amber); }
+/* The light part of the track is where the source can really get to. */
+.row input { --t: 20px; --c: var(--teal); --x: calc(var(--t) / 2 + (100% - var(--t)) * var(--lo, 0)); --y: calc(var(--t) / 2 + (100% - var(--t)) * var(--hi, 1)); appearance: none; width: 100%; height: 32px; margin: 0; cursor: grab; touch-action: pan-y;
+  background: linear-gradient(90deg, transparent var(--x), #6b7482 var(--x) var(--y), transparent var(--y)) center / 100% 4px no-repeat, linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+.row.d input { --c: var(--amber); }
+.row input:active { cursor: grabbing; }
+.row input::-webkit-slider-runnable-track { height: 32px; background: none; }
+.row input::-webkit-slider-thumb { appearance: none; width: var(--t); height: var(--t); margin-top: 6px; border: 4px solid #1b2027; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.row input::-moz-range-track { background: none; }
+.row input::-moz-range-thumb { box-sizing: border-box; width: var(--t); height: var(--t); border: 4px solid #1b2027; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
 .row.on { color: var(--ink); }
-.row.on .track i { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent); }
-.echo .acts { margin-top: 12px; --a: var(--amber); }
+.row.on input::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--c), 0 0 0 7px color-mix(in srgb, var(--c) 30%, transparent); }
+.row.on input::-moz-range-thumb { box-shadow: 0 0 0 2px var(--c), 0 0 0 7px color-mix(in srgb, var(--c) 30%, transparent); }
+.echo .acts { margin: 6px 0 12px; --a: var(--amber); }
 .echo > p { color: var(--dim); font-size: 14px; margin-top: 4px; }
 
 /* Players */
@@ -156,6 +163,6 @@ dt { color: var(--dim); }
   .top nav { order: 3; width: 100%; margin: 0 0 0 -8px; gap: 6px; }
   .lang { margin-left: auto; } .wide { display: none; } .narrow { display: inline; }
   .pair, .posts li { grid-template-columns: minmax(0, 1fr); }
-  .row { grid-template-columns: 6.6em minmax(0, 1fr) 8.8em; gap: 8px; font-size: 14px; }
+  .row { grid-template-columns: 1fr auto; gap: 0 12px; } .row input { grid-area: 2 / 1 / auto / -1; height: 40px; } .row input::-webkit-slider-runnable-track { height: 40px; } .row input::-webkit-slider-thumb { margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
