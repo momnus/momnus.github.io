@@ -35,6 +35,7 @@ const en = {
     list: [
       ['Wind for Unreal Engine 5', 'WindField: one wind for sound, foliage and particles that knows about walls, windows and rooms', 'tools/windfield'],
       ['Wwise in Unity and Unreal', 'Music from the speakers of a moving car: multi-position, channel masks and random picks that stay together', 'tools/car-music'],
+      ['Wwise answers back', 'Music State: ask Wwise what is playing now and return the music to the right place', 'tools/music-state'],
       ['FMOD in Unity and Unreal', 'User Properties: event data that the game reads by itself', 'tools/fmod-user-properties'],
       ['Mixing and sound design plugins', 'Seven plugins for any DAW: low end, vocal and resonances, stage depth, transients, endless risers, live MIDI and a tonal clash analyzer', 'tools'],
       ['Articles', 'How all of this works, with code, measurements and the places where it breaks', 'articles'],
@@ -81,6 +82,7 @@ const ru: typeof en = {
     list: [
       ['Ветер для Unreal Engine 5', 'WindField: один ветер для звука, листвы и частиц, который знает про стены, окна и комнаты', 'tools/windfield'],
       ['Wwise в Unity и Unreal', 'Музыка из колонок едущей машины: мультипозиция, маски каналов и рандом, который не разъезжается', 'tools/car-music'],
+      ['Wwise отвечает', 'Music State: спросить у Wwise, что сейчас играет, и вернуть музыку в нужное место', 'tools/music-state'],
       ['FMOD в Unity и Unreal', 'User Properties: данные ивента, которые игра читает сама', 'tools/fmod-user-properties'],
       ['Плагины для сведения и саунд-дизайна', 'Семь плагинов для любой DAW: низ, вокал и резонансы, глубина сцены, транзиенты, бесконечные райзеры, живое MIDI и анализатор тональных конфликтов', 'tools'],
       ['Статьи', 'Как всё это устроено: код, замеры и места, где ломается', 'articles'],

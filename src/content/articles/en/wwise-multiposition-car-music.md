@@ -269,7 +269,7 @@ What I have not tested:
 - other versions: the bench is built with Wwise 2023.1, Unity 2022.3 and UE 5.3 on Windows;
 - diffraction from Spatial Audio. According to the documentation, a sound with it is always treated as `MultiDirections`, whatever you choose.
 
-The components for Unity and Unreal, the demo scene, the Wwise project with ready banks and the measuring program are in the [archive](/tools/car-music/), and the README explains step by step how to run them. The source code is open on [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), MIT license. And if you handle music in a moving object differently, [write to me](/about/), I would love to compare notes.
+The components for Unity and Unreal, the demo scene, the Wwise project with ready banks and the measuring program are in the [archive](/tools/car-music/), and the README explains step by step how to run them. The source code is open on [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), MIT license.
 
 ---
 

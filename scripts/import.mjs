@@ -17,6 +17,7 @@ const skipVideo = process.argv.includes('--skip-video');
 
 // slug on the site -> [English file, Russian file, first published, updated, topic, related tool]
 const ARTICLES = {
+  'wwise-get-state-get-rtpc': ['wwise-get-state-get-rtpc-en', 'wwise-get-state-get-rtpc', '2026-12-30', null, 'wwise', 'music-state'],
   'wwise-multiposition-car-music': ['wwise-multiposition-car-music-en', 'wwise-multiposition-car-music', '2026-12-30', null, 'wwise', 'car-music'],
   'fmod-user-properties': ['fmod-user-properties-unity-ue-en', 'fmod-user-properties-unity-ue', '2026-12-29', null, 'fmod', 'fmod-user-properties'],
   'windfield-ue5-geometry-wind': ['windfield-ue5-geometry-wind-en', 'windfield-ue5-geometry-wind', '2026-12-09', null, 'unreal', 'windfield'],
@@ -54,6 +55,14 @@ function front(raw, key) {
 // On Boosty the articles send readers to other posts there. On the site the same places lead to the site's own pages.
 const PLUGINS = [['SC LOWCLAMP', 'lowclamp'], ['SC VOXSLOT', 'voxslot'], ['SC AEROSTAGE', 'aerostage'], ['SC TRISNAP', 'trisnap'], ['SC ENDRISE', 'endrise'], ['SC LIVENESS', 'liveness'], ['SC Tonal Analyzer', 'tonal-analyzer']];
 const B = String.raw`\(https://boosty\.to/silentcorner[^)]*\)`;
+// Boosty posts that are articles on the site as well: a link to the post becomes a link to the article.
+const POSTS = {
+  'fb2460fe-a2ca-473e-bfd0-bb4210d5fd2f': '/ru/articles/wwise-multiposition-car-music/', 'a0ef74a7-4020-4352-9bfe-3ff26ce406fe': '/articles/wwise-multiposition-car-music/',
+  '33e64bed-1b8b-4cb1-b87a-ce0ef0c07067': '/ru/articles/fmod-user-properties/', '01c8a323-84a8-45d7-97f3-0a86acdeab5a': '/articles/fmod-user-properties/',
+  '750fbb2d-9dad-4d16-ad47-21d02247b449': '/ru/articles/windfield-ue5-geometry-wind/', 'b0f3d271-1771-4f95-ac40-d59e3d84a8ee': '/articles/windfield-ue5-geometry-wind/',
+  '5e1f45c6-be99-4c8e-90a3-5739b996968b': '/ru/articles/windfield-ue5-under-the-hood/', '38d07ead-6e23-456c-82dc-e0ebb965baef': '/articles/windfield-ue5-under-the-hood/',
+  'f0161a87-f7ff-4f31-8939-9163579c21cf': '/ru/articles/wwise-get-state-get-rtpc/', 'a92d8602-ec17-4949-86cb-c4b7f6cb2068': '/articles/wwise-get-state-get-rtpc/',
+};
 function ownLinks(body, lang, tool) {
   const root = lang === 'ru' ? '/ru' : '', page = `${root}/tools/${tool}/`;
   const line = PLUGINS.filter(([, slug]) => slug !== tool).map(([name, slug]) => `[${name}](${root}/tools/${slug}/)`).join(', ');
@@ -63,20 +72,28 @@ function ownLinks(body, lang, tool) {
     [`приложен к \\[посту на Boosty\\]${B}\\. Там же лежат остальные мои инструменты, включая`, `лежит на [странице примеров](${page}). Рядом остальные мои [инструменты](${root}/tools/), включая`],
     [`в \\[посте релиза на Boosty \\(Silent Corner\\)\\]${B}`, `на [странице WindField](${page})`],
     [`технические разборы я выкладываю на \\[Silent Corner\\]${B}`, `технические разборы лежат в разделах [Инструменты](${root}/tools/) и [Статьи](${root}/articles/)`],
-    [`\\[архиве\\]${B}`, `[архиве](${page})`],
-    ['расскажите в комментариях, интересно сравнить', `[напишите мне](${root}/about/), интересно сравнить`],
+    [`\\[архиве(?: на Boosty)?\\]${B}`, `[архиве](${page})`],
+    [' А вы читаете что-нибудь из Wwise обратно в игру\\? Расскажите в комментариях[^\\n]*', ''],
+    [' А если у вас музыка в движущемся объекте устроена иначе, расскажите в комментариях[^\\n]*', ''],
+    [' И отдельно интересно, что на User Properties вешают у вас[^\\n]*', ''],
   ] : [
     [`The release archive(?:, source code,)? and the whole \\*\\*Silent Corner\\*\\* line \\([^)]*\\) are available on \\[Boosty\\]${B}\\.`, `Download the plugin on [its page](${page}). The rest of the **Silent Corner** line: ${line}.`],
     [`in the archive attached to the \\[Boosty post\\]${B}`, `in the [archive](${page})`],
     [`is attached to the \\[Boosty post\\]${B}\\. The rest of my tools live there too, including`, `is on the [examples page](${page}). The rest of my [tools](${root}/tools/) are next to it, including`],
     [`from the \\[WindField v[\\d.]+ release post on Boosty \\(Silent Corner\\)\\]${B}`, `on the [WindField page](${page})`],
     [`technical breakdowns are on \\[Silent Corner\\]${B}`, `technical breakdowns are in [Tools](${root}/tools/) and [Articles](${root}/articles/)`],
-    [`\\[archive\\]${B}`, `[archive](${page})`],
-    ['tell me in the comments, I would love', `[write to me](${root}/about/), I would love`],
+    [`\\[archive(?: on Boosty)?\\]${B}`, `[archive](${page})`],
+    [' Do you read anything from Wwise back into the game\\? Tell me in the comments[^\\n]*', ''],
+    [' And if you handle music in a moving object differently, tell me in the comments[^\\n]*', ''],
+    [' And I am genuinely curious what you hang on User Properties[^\\n]*', ''],
   ];
   for (const [from, to] of rules) body = body.replace(new RegExp(from, 'g'), to);
+  body = body.replace(/\]\(https:\/\/boosty\.to\/silentcorner\/posts\/([\w-]+)[^)]*\)/g, (all, id) => (POSTS[id] ? `](${POSTS[id]})` : all));
   const left = body.match(/.{0,80}boosty.{0,60}/i);
   if (left) throw new Error(`${lang}/${tool}: a Boosty link is left, add a rule for it: ${left[0]}`);
+  // The site has no comments, so the articles do not ask for them here.
+  const call = body.match(/.{0,80}(?:в комментариях|in the comments).{0,60}/i);
+  if (call) throw new Error(`${lang}/${tool}: the text asks for comments, add a rule for it: ${call[0]}`);
   return body;
 }
 

@@ -606,7 +606,7 @@ What it was tested on:
 | `bank_lint.py` | Python 3.13, Studio API 2.03.13 | found an event without a required property, a name in the wrong case and a forbidden value, exit code 1 |
 | FMOD Studio scripts | `fmodstudiocl.exe` 2.03.09 | both scripts ran on the demo project, the Sync report is shown above |
 
-I did not run anything under FMOD 2.02: the signatures are the same there, but that is a check against the sources. I called the script menu items from code at project load and did not click them in the Studio window. If something behaves differently in your version, let me know and I will fix it. And I am genuinely curious what you hang on User Properties: the most unexpected uses will go into the article.
+I did not run anything under FMOD 2.02: the signatures are the same there, but that is a check against the sources. I called the script menu items from code at project load and did not click them in the Studio window. If something behaves differently in your version, let me know and I will fix it.
 
 ---
 

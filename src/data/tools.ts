@@ -79,6 +79,29 @@ export const tools: Tool[] = [
     repo: 'https://github.com/momnus/WwiseDynamicMultiPosition',
   },
   {
+    slug: 'music-state', name: 'Wwise Music State', group: 'engine', accent: '#e8c15a',
+    line: { en: 'Ask Wwise what is playing now, in Unity and Unreal', ru: 'Спросить у Wwise, что сейчас играет, в Unity и Unreal' },
+    lead: {
+      en: 'Insert a short piece of music and return to the right place even if the game has changed meanwhile. Keep one random variation on several events.',
+      ru: 'Короткая музыкальная вставка с возвратом в нужное место, даже если игра за это время изменилась. И одна случайная вариация на несколько ивентов.',
+    },
+    facts: {
+      en: ['Three Unreal nodes the integration lacks: Get Wwise State, Is Wwise State Active, Set Wwise State By Id', 'Unity components and a demo scene', 'Wwise project with ready banks and a test without an engine', 'MIT licence'],
+      ru: ['Три ноды для Unreal, которых нет в интеграции: Get Wwise State, Is Wwise State Active, Set Wwise State By Id', 'Компоненты для Unity и демо-сцена', 'Проект Wwise с готовыми банками и проверка без движка', 'Лицензия MIT'],
+    },
+    specs: {
+      en: [['Tested on', 'Wwise 2023.1, Unity 2022.3, UE 5.3'], ['System', 'Windows'], ['Price', 'Free']],
+      ru: [['Проверено', 'Wwise 2023.1, Unity 2022.3, UE 5.3'], ['Система', 'Windows'], ['Цена', 'Бесплатно']],
+    },
+    clip: { en: '01-insert-checked-en', ru: '01-insert-checked' },
+    clipNote: {
+      en: 'The ships collide and the boarding music cuts in. Meanwhile the team takes the lead, and the music returns to "winning", not to the old state.',
+      ru: 'Корабли столкнулись, включилась музыка абордажа. Команда тем временем вышла вперёд, и музыка вернулась на «выигрываем», а не на старое состояние.',
+    },
+    article: 'wwise-get-state-get-rtpc',
+    files: [file('music-state-2026-12-30', 'SC-Wwise-MusicState.zip', 10810418)],
+  },
+  {
     slug: 'fmod-user-properties', name: 'FMOD User Properties', group: 'engine', accent: '#5eb8f0',
     line: { en: 'Reading event data from FMOD in Unity and Unreal', ru: 'Чтение данных ивента FMOD в Unity и Unreal' },
     lead: {

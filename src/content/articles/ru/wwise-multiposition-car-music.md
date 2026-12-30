@@ -269,7 +269,7 @@ Listener->SetTickGroup(TG_PostUpdateWork);
 - другие версии: стенд собран на Wwise 2023.1, Unity 2022.3 и UE 5.3 под Windows;
 - дифракцию из Spatial Audio. По документации звук с ней всегда считается как `MultiDirections`, что бы вы ни выбрали.
 
-Компоненты для Unity и Unreal, демо-сцена, проект Wwise с готовыми банками и программа для замеров лежат в [архиве](/ru/tools/car-music/), как запустить - по шагам в README. Исходный код открыт на [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), лицензия MIT. А если у вас музыка в движущемся объекте устроена иначе, [напишите мне](/ru/about/), интересно сравнить.
+Компоненты для Unity и Unreal, демо-сцена, проект Wwise с готовыми банками и программа для замеров лежат в [архиве](/ru/tools/car-music/), как запустить - по шагам в README. Исходный код открыт на [GitHub](https://github.com/momnus/WwiseDynamicMultiPosition), лицензия MIT.
 
 ---
 

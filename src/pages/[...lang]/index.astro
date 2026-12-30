@@ -27,7 +27,7 @@ const engine = byGroup('engine').map((x) => ({ ...x, shot: shotOf(x) }));
   </section>
   <section class="band">
     <div class="head"><h2>{t.engine.title}</h2><p>{t.engine.text}</p></div>
-    <div class="pair three">
+    <div class={`pair ${engine.length % 3 ? '' : 'three'}`}>
       {engine.map((x) => (
         <article style={`--a:${x.accent}`}>
           {x.clip ? <Clip name={x.clip[lang]} label={x.name} /> : x.shot && <Image src={x.shot} alt="" widths={[400, 640, 840]} sizes="(max-width: 940px) 92vw, 400px" />}
